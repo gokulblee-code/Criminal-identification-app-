@@ -1,0 +1,9 @@
+
+<center>
+<h2>Edit Request</h2>
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form1.as_p }}
+    <button type="submit">Update</button>
+</form>
+</center>

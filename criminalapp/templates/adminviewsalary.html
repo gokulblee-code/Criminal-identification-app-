@@ -1,0 +1,35 @@
+
+<html>
+    <head>
+        <title>staff</title>
+    </head>
+    <body>
+        <center>
+        <h2>Salary Details</h2>
+        <table class="table-bordered">
+              <tr>
+                            <th>Designation</th>
+                            <th>Basic Salary</th>
+                            <th>HRA</th>
+                            <th>DA</th>
+                            <th>PF</th>
+                        </tr>
+                   {% for std in cases %}
+                        <tr>
+                            <td>{{ std.designation }}</td>
+                            <td>{{ std.basic_salary }}</td>
+                            <td>{{ std.hra }}</td>
+                            <td>{{ std.da }}</td>
+                            <td>{{ std.pf }}</td>
+                            <td><a href="{% url 'salaryedit' id=std.id %}">Edit</a></td>
+                            <td><a href="{% url 'salarydelete' id=std.id %}">Delete</a></td>
+                           
+                   
+          
+                        </tr>
+            {% endfor %}
+        </table>
+        </center>
+    </body>
+</html>
+

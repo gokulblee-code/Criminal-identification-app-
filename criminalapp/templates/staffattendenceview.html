@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Staff Attendance Calendar</title>
+
+<style>
+
+body{
+font-family: Arial;
+background:#f4f4f4;
+text-align:center;
+}
+
+h2{
+margin-top:20px;
+}
+
+.summary{
+margin:20px;
+font-size:18px;
+}
+
+.calendar{
+margin:auto;
+border-collapse:collapse;
+width:60%;
+background:white;
+}
+
+.calendar th{
+background:#333;
+color:white;
+padding:10px;
+}
+
+.calendar td{
+border:1px solid #ddd;
+height:60px;
+font-size:18px;
+}
+
+.present{
+background:#90ee90;
+}
+
+.absent{
+background:#ff7f7f;
+}
+
+.empty{
+background:#eee;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h2>Staff Attendance Calendar</h2>
+
+<div class="summary">
+<p>Total Present : {{present_count}}</p>
+<p>Total Absent : {{absent_count}}</p>
+<p>Total Working Days : {{total_working_days}}</p>
+</div>
+
+<table class="calendar">
+
+<tr>
+<th>Mon</th>
+<th>Tue</th>
+<th>Wed</th>
+<th>Thu</th>
+<th>Fri</th>
+<th>Sat</th>
+<th>Sun</th>
+</tr>
+
+{% for week in calendar %}
+<tr>
+
+{% for day, status in week %}
+
+{% if day == 0 %}
+<td class="empty"></td>
+
+{% else %}
+
+<td class="{% if status == 'Present' %}present{% elif status == 'Absent' %}absent{% endif %}">{{day}}</td>
+
+{% endif %}
+
+{% endfor %}
+
+</tr>
+{% endfor %}
+
+</table>
+
+</body>
+</html>

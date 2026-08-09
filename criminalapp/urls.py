@@ -1,0 +1,80 @@
+     
+from django.urls import path
+from .import views
+from django.conf import settings
+from django.conf.urls.static import static
+
+urlpatterns = [
+    path('',views.landing,name='landing'),
+    path('stationhome',views.stationhome,name='stationhome'),
+    path('staffhome',views.staffhome,name='staffhome'),
+    path('userhome',views.userhome,name='userhome'),
+    path('loginform',views.loginform,name='loginform'),
+    path('logout',views.logout,name='logout'),
+    path('Userhome',views.userhome,name='userhome'),
+    path('adminhome',views.adminhome,name='adminhome'),
+    path('adminheader',views.adminheader,name='adminheader'),
+    path('userheader',views.userheader,name='userheader'),
+    path('staffheader',views.staffheader,name='staffheader'),
+    path('stationheader',views.stationheader,name='stationheader'),
+    path('userregister',views.userregister,name='userregister'),
+    path('staffregister',views.staffregister,name='staffregister'),
+    path('stationregister',views.stationregister,name='stationregister'),
+    path('admindashboard',views.admindashboard,name='admindashboard'),
+    path('admin_userview',views.admin_userview,name='admin_userview'),
+    path('admin_staffview',views.admin_staffview,name='admin_staffview'),
+    path('admin_stationview',views.admin_stationview,name='admin_stationview'),
+    path('approve_station/<int:station_id>/', views.approve_station, name='approve_station'),
+    path('reject_station/<int:station_id>/', views.reject_station, name='reject_station'),
+    path('approve_staff/<int:staff_id>/', views.approve_staff, name='approve_staff'),
+    path('reject_staff/<int:staff_id>/', views.reject_staff, name='reject_staff'),
+    # path('loginform',views.loginform,name='loginform'),
+    path('admin_userview',views.admin_userview,name='admin_userview'),
+    path('admin_staffview',views.admin_staffview,name='admin_staffview'),
+    path('admin_stationview',views.admin_stationview,name='admin_stationview'),
+    path('staffdashboard',views.staffdashboard,name='staffdashboard'),
+    path('staffprofile',views.staffprofile,name='staffprofile'),
+    path('stationprofile',views.stationprofile,name='stationprofile'),
+    path('userprofile',views.userprofile,name='userprofile'),
+    path('user_stationview',views.user_stationview,name='user_stationview'),
+    path('caseregistration/<int:id>/',views.caseregistration,name='caseregistration'),
+    path('usercaseview',views.usercaseview,name='usercaseview'),
+    path('user_case_view_edit/<int:id>/',views.user_case_view_edit,name='user_case_view_edit'),
+    path('user_case_view_delete/<int:id>/',views.user_case_view_delete,name='user_case_view_delete'),
+    path('stationcaseview',views.stationcaseview,name='stationcaseview'),
+    path('fir/<int:id>/', views.fir, name='fir'),
+    path('Case_status/<int:id>/', views.casestatus, name='Case_status'),
+    path('stationcasestatusview', views.stationcasestatusview, name='stationcasestatusview'),   
+    path('stationcasestatusviewedit/<int:id>/', views.stationcasestatusviewedit, name='stationcasestatusviewedit'),
+    path('stationcasestatusviewdelete/<int:id>/', views.stationcasestatusviewdelete, name='stationcasestatusviewdelete'),
+    path('usercasestatusview/<int:id>/', views.usercasestatusview, name='usercasestatusview'),
+    path('criminallist', views.criminallist, name='criminallist'),
+    path('criminallistview', views.criminallistview, name='criminallistview'),
+    path('criminallistviewedit/<int:id>/', views.criminallistviewedit, name='criminallistviewedit'),
+    path('criminallistviewdelete/<int:id>/', views.criminallistviewdelete, name='criminallistviewdelete'),
+    path('view_criminallist', views.view_criminallist, name='view_criminallist'),
+    path('stafflist', views.stafflist, name='stafflist'),
+    path('absent_staff/<int:staff_id>/', views.absent_staff, name='absent_staff'),
+    path('present_staff/<int:staff_id>/', views.present_staff, name='present_staff'),
+    path('staff_attendance_view', views.staff_attendance_view, name='staff_attendance_view'),
+    path('salary', views.salary, name='salary'),
+    path('adminviewsalary', views.adminviewsalary, name='adminviewsalary'),
+    path('salaryedit/<int:id>/', views.salaryedit, name='salaryedit'),
+    path('salarydelete/<int:id>/', views.salarydelete, name='salarydelete'),
+    path('adminviewattendance', views.adminviewattendance, name='adminviewattendance'),
+    path('promote_staff/<int:staff_id>/', views.promote_staff, name='promote_staff'),
+    path('confirm_promote_staff/<int:staff_id>/', views.confirm_promote_staff, name='confirm_promote_staff'),
+    path('check_promotion', views.check_promotion, name='check_promotion'),
+    path('chat/<int:receiver_id>/', views.chat, name='chat'),
+    path('chatview', views.chatview, name='chatview'),
+    path('chatreply/<int:id>/', views.chatreply, name='chatreply'),
+    # path('staff_attendance_view', views.staff_attendance_view, name='staff_attendance_view'),
+    path('landingheader1',views.landingheader1,name='landingheader1'),
+
+
+   
+    ]
+urlpatterns+= static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+
+
+  

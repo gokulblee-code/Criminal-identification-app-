@@ -1,0 +1,18 @@
+{% extends 'staffheader.html' %}
+{% block content %}
+<html>
+    <head>
+        <title>CRIMINAL LIST</title>
+    </head>
+    <body>
+        <center>
+        
+            <h2>CRIMINAL LIST</h2>
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+                {{criminal_form.as_p}}
+                <button type="submit">Submit</button>
+            </form></center>
+    </body>
+</html>
+{% endblock %}

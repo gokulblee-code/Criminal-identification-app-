@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Chat Support | Modern Messaging</title>
+    <!-- Font Awesome 6 (free icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts: Inter for modern look -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .chat-container {
+            width: 100%;
+            max-width: 900px;
+            height: 85vh;
+            background: white;
+            border-radius: 30px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            animation: slideUp 0.5s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Chat Header */
+        .chat-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .back-btn {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: rgba(255,255,255,0.3);
+            transform: scale(1.1);
+            cursor: pointer;
+        }
+
+        .chat-header h2 {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 600;
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0;
+        }
+
+        .chat-header h2 i {
+            font-size: 1.8rem;
+        }
+
+        .online-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255,255,255,0.2);
+            padding: 8px 16px;
+            border-radius: 30px;
+            color: white;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .online-dot {
+            width: 10px;
+            height: 10px;
+            background: #4ade80;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(74, 222, 128, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(74, 222, 128, 0);
+            }
+        }
+
+        /* Chat Messages Area - with column-reverse for newest at top */
+        .chat-box {
+            flex: 1;
+            overflow-y: auto;
+            padding: 25px;
+            background: #f8fafc;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        /* Message Wrapper */
+        .message-wrapper {
+            display: flex;
+            flex-direction: column;
+            max-width: 70%;
+            animation: fadeIn 0.3s ease;
+        }
+
+        /* Sent messages (current user) - align right */
+        .message-wrapper.sent {
+            align-self: flex-end;
+        }
+
+        /* Received messages - align left */
+        .message-wrapper.received {
+            align-self: flex-start;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Message Bubble */
+        .message-bubble {
+            padding: 12px 18px;
+            border-radius: 20px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            word-wrap: break-word;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .sent .message-bubble {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-bottom-right-radius: 4px;
+        }
+
+        .received .message-bubble {
+            background: white;
+            color: #1e293b;
+            border-bottom-left-radius: 4px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        /* Message Time */
+        .message-time {
+            font-size: 0.7rem;
+            margin-top: 6px;
+            padding: 0 5px;
+            color: #64748b;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .sent .message-time {
+            justify-content: flex-end;
+        }
+
+        .message-time i {
+            font-size: 0.65rem;
+        }
+
+        /* Message Status */
+        .message-status {
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .message-status i.seen {
+            color: #4ade80;
+            font-size: 0.7rem;
+        }
+
+        /* Empty State */
+        .empty-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #94a3b8;
+            gap: 15px;
+            height: 100%;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            opacity: 0.5;
+        }
+
+        .empty-state p {
+            font-size: 1rem;
+        }
+
+        /* Chat Input Area */
+        .chat-form {
+            padding: 20px 25px;
+            background: white;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .input-wrapper {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            background: #f1f5f9;
+            border-radius: 30px;
+            padding: 5px 5px 5px 20px;
+            transition: all 0.3s ease;
+        }
+
+        .input-wrapper:focus-within {
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+            background: white;
+        }
+
+        .input-wrapper input {
+            flex: 1;
+            border: none;
+            background: transparent;
+            padding: 12px 8px 12px 0;
+            font-size: 0.95rem;
+            color: #1e293b;
+            outline: none;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .input-wrapper input::placeholder {
+            color: #94a3b8;
+        }
+
+        .emoji-btn {
+            background: transparent;
+            border: none;
+            padding: 10px 15px;
+            color: #64748b;
+            cursor: pointer;
+            font-size: 1.3rem;
+            transition: all 0.2s ease;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .emoji-btn:hover {
+            color: #667eea;
+            transform: scale(1.1);
+            background: rgba(102,126,234,0.1);
+        }
+
+        .send-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .send-btn:hover {
+            transform: scale(1.08);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+        }
+
+        .send-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Scrollbar Styling */
+        .chat-box::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .chat-box::-webkit-scrollbar-track {
+            background: #e2e8f0;
+            border-radius: 10px;
+        }
+
+        .chat-box::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+
+        .chat-box::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            body {
+                padding: 0;
+            }
+            .chat-container {
+                height: 100vh;
+                border-radius: 0;
+                max-width: 100%;
+            }
+            .message-wrapper {
+                max-width: 85%;
+            }
+            .chat-header h2 {
+                font-size: 1.2rem;
+            }
+            .online-status span:last-child {
+                display: none;
+            }
+            .chat-header {
+                padding: 15px 20px;
+            }
+            .chat-form {
+                padding: 15px 20px;
+            }
+        }
+
+        /* New message highlight effect */
+        .message-wrapper.new-message {
+            animation: highlightNew 0.5s ease;
+        }
+
+        @keyframes highlightNew {
+            0% {
+                background: rgba(102, 126, 234, 0.2);
+                border-radius: 12px;
+            }
+            100% {
+                background: transparent;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="chat-container">
+    <div class="chat-header">
+        <a href="javascript:history.back()" class="back-btn">
+            <i class="fas fa-arrow-left"></i>
+        </a>
+        <h2>
+            <i class="fas fa-comments"></i>
+            Chat Support
+        </h2>
+        <div class="online-status">
+            <span class="online-dot"></span>
+            <span>Online</span>
+        </div>
+    </div>
+
+    <!-- Chat messages - Newest messages appear at TOP (sorted by timestamp DESC) -->
+    <div class="chat-box" id="chatBox">
+        <!-- Dynamic messages will be injected here -->
+        <div class="empty-state" id="emptyStateMsg">
+            <i class="far fa-comment-dots"></i>
+            <p>No messages yet. Start the conversation!</p>
+        </div>
+    </div>
+
+    <!-- Send message form -->
+    <form method="POST" class="chat-form" id="chatForm">
+        <div class="input-wrapper">
+            <input type="text" name="message" id="messageInput" placeholder="Type your message..." required autocomplete="off">
+            <button type="button" class="emoji-btn" id="emojiBtn">
+                <i class="far fa-smile"></i>
+            </button>
+        </div>
+        <button type="submit" class="send-btn">
+            <i class="fas fa-paper-plane"></i>
+        </button>
+    </form>
+</div>
+
+<script>
+    // ------------------------------------------------------------------
+    // Complete Chat Model: messages sorted with newest at TOP (sent messages first)
+    // Features: Emoji picker, auto-reply (support agent), message status, local storage persistence
+    // Sent messages appear on right, received on left. Newest always at top.
+    // ------------------------------------------------------------------
+
+    // Mock session user ID (current logged-in user)
+    const CURRENT_USER_ID = "user_12345";
+    const SUPPORT_AGENT_ID = "support_agent_01";
+
+    // Chat messages array (each object: id, senderId, chat, timestamp, rawTime)
+    let chatMessages = [];
+
+    // Helper: get formatted timestamp (today's time + date)
+    function getFormattedTimestamp() {
+        const now = new Date();
+        let hours = now.getHours();
+        const minutes = now.getMinutes().toString().padStart(2, '0');
+        const ampm = hours >= 12 ? 'PM' : 'AM';
+        hours = hours % 12 || 12;
+        const timeStr = `${hours}:${minutes} ${ampm}`;
+        const day = now.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+        return `${day} at ${timeStr}`;
+    }
+
+    // Generate unique message ID
+    function generateMsgId() {
+        return Date.now() + '-' + Math.random().toString(36).substr(2, 8);
+    }
+
+    // Load messages from localStorage (for demo persistence)
+    function loadMessagesFromStorage() {
+        const stored = localStorage.getItem('chatSupportMessages');
+        if (stored) {
+            try {
+                const parsed = JSON.parse(stored);
+                if (Array.isArray(parsed)) {
+                    chatMessages = parsed;
+                }
+            } catch(e) {}
+        }
+        
+        // If no messages, add welcome message from support (received)
+        if (chatMessages.length === 0) {
+            const welcomeMsg = {
+                id: generateMsgId(),
+                senderId: SUPPORT_AGENT_ID,
+                chat: "👋 Welcome to Chat Support! How can I help you today?",
+                timestamp: getFormattedTimestamp(),
+                rawTime: Date.now() - 3600000 // older timestamp to appear at bottom (since newest at top, welcome will be at bottom)
+            };
+            const secondMsg = {
+                id: generateMsgId(),
+                senderId: SUPPORT_AGENT_ID,
+                chat: "Feel free to ask anything. We're here 24/7! ✨",
+                timestamp: getFormattedTimestamp(),
+                rawTime: Date.now() - 3500000
+            };
+            chatMessages.push(welcomeMsg, secondMsg);
+            saveMessagesToStorage();
+        }
+    }
+
+    // Save to localStorage
+    function saveMessagesToStorage() {
+        localStorage.setItem('chatSupportMessages', JSON.stringify(chatMessages));
+    }
+
+    // Add new message (either from current user or support)
+    function addMessage(senderId, text, isAutoReply = false) {
+        if (!text || text.trim() === '') return null;
+        
+        const newMsg = {
+            id: generateMsgId(),
+            senderId: senderId,
+            chat: text.trim(),
+            timestamp: getFormattedTimestamp(),
+            rawTime: Date.now()
+        };
+        
+        chatMessages.unshift(newMsg); // Add to BEGINNING (newest at top)
+        saveMessagesToStorage();
+        renderMessages();
+        
+        // Auto-scroll to top because newest message is at top
+        const chatBox = document.getElementById('chatBox');
+        if (chatBox) chatBox.scrollTop = 0;
+        
+        // Highlight new message briefly
+        highlightNewMessage();
+        
+        // Auto-reply from support if message is from current user (unless it's auto-reply loop)
+        if (senderId === CURRENT_USER_ID && !isAutoReply) {
+            // Clear previous timeout to avoid multiple replies
+            if (window.autoReplyTimer) clearTimeout(window.autoReplyTimer);
+            window.autoReplyTimer = setTimeout(() => {
+                const replies = [
+                    "Thanks for reaching out! 😊 How can I assist you further?",
+                    "Got it! Our team is on it. We'll respond shortly.",
+                    "I appreciate your message. Could you provide more details?",
+                    "Noted! We're here to help. Feel free to ask anything else.",
+                    "Thank you for contacting support. We'll resolve this ASAP! 💙",
+                    "Thanks! One moment while I review your query."
+                ];
+                const randomReply = replies[Math.floor(Math.random() * replies.length)];
+                addMessage(SUPPORT_AGENT_ID, randomReply, true);
+            }, 1000);
+        }
+        
+        return newMsg;
+    }
+    
+    // Highlight the newest message (topmost)
+    function highlightNewMessage() {
+        const firstMsg = document.querySelector('.message-wrapper');
+        if (firstMsg) {
+            firstMsg.classList.add('new-message');
+            setTimeout(() => {
+                firstMsg.classList.remove('new-message');
+            }, 500);
+        }
+    }
+    
+    // Render messages (newest at top, sent on right, received on left)
+    function renderMessages() {
+        const chatBox = document.getElementById('chatBox');
+        if (!chatBox) return;
+        
+        // Clear container
+        chatBox.innerHTML = '';
+        
+        if (chatMessages.length === 0) {
+            // Show empty state
+            const emptyDiv = document.createElement('div');
+            emptyDiv.className = 'empty-state';
+            emptyDiv.id = 'emptyStateMsg';
+            emptyDiv.innerHTML = `<i class="far fa-comment-dots"></i><p>No messages yet. Start the conversation!</p>`;
+            chatBox.appendChild(emptyDiv);
+            return;
+        }
+        
+        // Messages are already sorted newest first (since we unshift)
+        // But ensure sorting by rawTime descending (newest first)
+        const sortedMessages = [...chatMessages].sort((a,b) => (b.rawTime || 0) - (a.rawTime || 0));
+        
+        for (let msg of sortedMessages) {
+            const isSent = (msg.senderId === CURRENT_USER_ID);
+            const wrapperDiv = document.createElement('div');
+            wrapperDiv.className = `message-wrapper ${isSent ? 'sent' : 'received'}`;
+            
+            // Bubble
+            const bubbleDiv = document.createElement('div');
+            bubbleDiv.className = 'message-bubble';
+            bubbleDiv.innerText = msg.chat;
+            
+            // Time + status
+            const timeDiv = document.createElement('div');
+            timeDiv.className = 'message-time';
+            
+            const clockIcon = document.createElement('i');
+            clockIcon.className = 'far fa-clock';
+            timeDiv.appendChild(clockIcon);
+            timeDiv.appendChild(document.createTextNode(' ' + msg.timestamp));
+            
+            if (isSent) {
+                const statusSpan = document.createElement('span');
+                statusSpan.className = 'message-status';
+                const checkIcon = document.createElement('i');
+                checkIcon.className = 'fas fa-check-double seen';
+                statusSpan.appendChild(checkIcon);
+                timeDiv.appendChild(statusSpan);
+            }
+            
+            wrapperDiv.appendChild(bubbleDiv);
+            wrapperDiv.appendChild(timeDiv);
+            chatBox.appendChild(wrapperDiv);
+        }
+        
+        // Auto scroll to top (newest messages at top)
+        chatBox.scrollTop = 0;
+    }
+    
+    // Send message from current user via form
+    function sendUserMessage(text) {
+        if (!text || text.trim() === '') return false;
+        addMessage(CURRENT_USER_ID, text);
+        return true;
+    }
+    
+    // Emoji picker (simple floating panel)
+    function setupEmojiPicker() {
+        const emojiBtn = document.getElementById('emojiBtn');
+        const inputField = document.getElementById('messageInput');
+        if (!emojiBtn) return;
+        
+        let emojiPanel = null;
+        
+        function closePanel() {
+            if (emojiPanel && emojiPanel.parentNode) emojiPanel.remove();
+            emojiPanel = null;
+        }
+        
+        emojiBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (emojiPanel) {
+                closePanel();
+                return;
+            }
+            
+            emojiPanel = document.createElement('div');
+            emojiPanel.style.position = 'absolute';
+            emojiPanel.style.bottom = '80px';
+            emojiPanel.style.left = '20px';
+            emojiPanel.style.background = '#ffffff';
+            emojiPanel.style.borderRadius = '28px';
+            emojiPanel.style.boxShadow = '0 20px 35px -10px rgba(0,0,0,0.2)';
+            emojiPanel.style.padding = '12px 16px';
+            emojiPanel.style.display = 'flex';
+            emojiPanel.style.gap = '12px';
+            emojiPanel.style.flexWrap = 'wrap';
+            emojiPanel.style.maxWidth = '280px';
+            emojiPanel.style.zIndex = '200';
+            emojiPanel.style.border = '1px solid #eef2ff';
+            emojiPanel.style.backdropFilter = 'blur(8px)';
+            emojiPanel.style.backgroundColor = 'white';
+            
+            const emojis = ['😊', '😂', '❤️', '👍', '🔥', '🎉', '✨', '💬', '🤝', '👋', '😎', '💡', '✅', '🙏', '💙', '⭐', '🎈', '😍'];
+            emojis.forEach(emoji => {
+                const span = document.createElement('span');
+                span.innerText = emoji;
+                span.style.fontSize = '1.8rem';
+                span.style.cursor = 'pointer';
+                span.style.padding = '6px';
+                span.style.borderRadius = '40px';
+                span.style.transition = '0.1s';
+                span.addEventListener('mouseenter', () => span.style.background = '#f1f5f9');
+                span.addEventListener('mouseleave', () => span.style.background = 'transparent');
+                span.addEventListener('click', () => {
+                    inputField.value += emoji;
+                    inputField.focus();
+                    closePanel();
+                });
+                emojiPanel.appendChild(span);
+            });
+            
+            const container = document.querySelector('.chat-container');
+            if (container) {
+                container.style.position = 'relative';
+                container.appendChild(emojiPanel);
+                emojiPanel.style.position = 'absolute';
+                emojiPanel.style.bottom = '80px';
+                emojiPanel.style.left = '15px';
+            }
+            
+            // Close when clicking outside
+            setTimeout(() => {
+                document.addEventListener('click', function onClickOutside(e) {
+                    if (emojiPanel && !emojiPanel.contains(e.target) && e.target !== emojiBtn && !emojiBtn.contains(e.target)) {
+                        closePanel();
+                        document.removeEventListener('click', onClickOutside);
+                    }
+                });
+            }, 0);
+        });
+    }
+    
+    // Form submit handler
+    function initFormHandler() {
+        const form = document.getElementById('chatForm');
+        const input = document.getElementById('messageInput');
+        
+        if (!form) return;
+        
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const msgText = input.value.trim();
+            if (msgText === '') return;
+            
+            sendUserMessage(msgText);
+            input.value = '';
+            input.focus();
+        });
+    }
+    
+    // Simulate initial load and scroll to top
+    function init() {
+        loadMessagesFromStorage();  // loads demo messages or saved ones
+        renderMessages();
+        initFormHandler();
+        setupEmojiPicker();
+        
+        // Ensure scroll at top after any render (newest messages top)
+        const chatBox = document.getElementById('chatBox');
+        if (chatBox) chatBox.scrollTop = 0;
+        
+        // Optional: Add click outside for emoji panel
+        document.addEventListener('click', function() {
+            const panel = document.querySelector('.emoji-panel-active');
+            if (panel) panel.remove();
+        });
+    }
+    
+    // Start the app
+    window.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>

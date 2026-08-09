@@ -1,0 +1,23 @@
+{% extends 'staffheader.html' %}
+{% block content %}
+
+<div style="width:400px; margin:50px auto; text-align:center; font-family:Arial, sans-serif; padding:20px; border:1px solid #ccc; border-radius:12px;">
+    <h2>Staff Promotion Status</h2>
+    <p><strong>{{ staff.staffname }}</strong></p>
+    <p>Current Designation: <strong>{{ staff.designation }}</strong></p>
+
+    {% if can_promote %}
+        <p style="color:orange;">
+            This staff can be promoted to <strong>{{ next_designation }}</strong>. 🔼
+        </p>
+    {% else %}
+        <p style="color:green;">
+            This staff is at the highest designation. ✅
+        </p>
+    {% endif %}
+
+    <br><br>
+    <a href="{% url 'staffhome' %}" style="color:#007bff;">Back to Home</a>
+</div>
+
+{% endblock %}

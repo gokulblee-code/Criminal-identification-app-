@@ -1,0 +1,28 @@
+<html>
+    <head>
+        <title>Registerd Users</title>
+    </head>
+
+    <body>
+        <center>
+        <h2>REGISTERED USERS</h2>
+        <table border="1" class="table-bordered">
+            <tr>
+                <th>name</th>
+                <th>contact</th>
+                <th>Email</th>
+
+            </tr>
+            {% for user in users %}
+            <tr>
+                <td>{{ user.name }}</td>
+                <td>{{ user.contact }}</td>
+                <td>{{ user.loginid.email }}</td>
+       
+            </tr>
+           
+            {% endfor %}
+        </table>
+        </center>
+    </body>
+</html>

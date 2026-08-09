@@ -1,0 +1,30 @@
+# Media and user upload directories
+criminal_photos/
+media/
+uploads/
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Databases & Environment Variables
+db.sqlite3
+*.sqlite3
+.env
+*.env
+
+# Python Virtual Environments
+venv/
+env/
+ENV/
+.venv/
+
+# Django static collector outputs
+staticfiles/
+
+# IDE and OS settings
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

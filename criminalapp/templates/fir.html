@@ -1,0 +1,548 @@
+{% block content %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FIR Registration Form</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+
+        /* Main Container */
+        .fir-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Header */
+        .fir-header {
+            background: linear-gradient(135deg, #8B0000 0%, #DC143C 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .fir-header h2 {
+            font-size: 2rem;
+            margin-bottom: 5px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .fir-header h3 {
+            font-size: 1.2rem;
+            font-weight: 500;
+            opacity: 0.95;
+        }
+
+        /* Form Section */
+        .fir-form {
+            padding: 40px;
+        }
+
+        /* Section Styling */
+        .section {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border: 1px solid #e0e0e0;
+            transition: all 0.3s ease;
+        }
+
+        .section:hover {
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            border-color: #DC143C;
+        }
+
+        .section h4 {
+            color: #8B0000;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #DC143C;
+            display: inline-block;
+        }
+
+        /* Form Field Grid */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .form-field {
+            margin-bottom: 15px;
+        }
+
+        .form-field label {
+            display: block;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+
+        .form-field label:after {
+            content: " *";
+            color: #DC143C;
+        }
+
+        /* Remove asterisk for non-required fields */
+        .form-field:has(input[placeholder*="Optional"]) label:after,
+        .form-field:has(textarea[placeholder*="Optional"]) label:after {
+            content: "";
+        }
+
+        .form-field input,
+        .form-field select,
+        .form-field textarea {
+            width: 100%;
+            padding: 10px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .form-field input:focus,
+        .form-field select:focus,
+        .form-field textarea:focus {
+            outline: none;
+            border-color: #DC143C;
+            box-shadow: 0 0 0 3px rgba(220, 20, 60, 0.1);
+        }
+
+        .form-field input:hover,
+        .form-field select:hover,
+        .form-field textarea:hover {
+            border-color: #DC143C;
+        }
+
+        .form-field textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        /* Full width fields */
+        .full-width {
+            grid-column: span 2;
+        }
+
+        /* Error styling */
+        .error {
+            color: #DC143C;
+            font-size: 0.8rem;
+            margin-top: 5px;
+            display: block;
+        }
+
+        /* Submit Button */
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #8B0000 0%, #DC143C 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(139, 0, 0, 0.4);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            body {
+                padding: 20px 15px;
+            }
+
+            .fir-header h2 {
+                font-size: 1.5rem;
+            }
+
+            .fir-header h3 {
+                font-size: 1rem;
+            }
+
+            .fir-form {
+                padding: 25px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .full-width {
+                grid-column: span 1;
+            }
+
+            .section {
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .fir-form {
+                padding: 15px;
+            }
+
+            .section {
+                padding: 15px;
+            }
+
+            .form-field label {
+                font-size: 0.85rem;
+            }
+
+            .form-field input,
+            .form-field select,
+            .form-field textarea {
+                padding: 8px 12px;
+                font-size: 0.9rem;
+            }
+        }
+
+        /* Animation for sections */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section {
+            animation: fadeInUp 0.5s ease-out backwards;
+        }
+
+        .section:nth-child(1) { animation-delay: 0.05s; }
+        .section:nth-child(2) { animation-delay: 0.1s; }
+        .section:nth-child(3) { animation-delay: 0.15s; }
+        .section:nth-child(4) { animation-delay: 0.2s; }
+        .section:nth-child(5) { animation-delay: 0.25s; }
+        .section:nth-child(6) { animation-delay: 0.3s; }
+        .section:nth-child(7) { animation-delay: 0.35s; }
+        .section:nth-child(8) { animation-delay: 0.4s; }
+        .section:nth-child(9) { animation-delay: 0.45s; }
+
+        /* Print styles */
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .submit-btn {
+                display: none;
+            }
+            
+            .section {
+                break-inside: avoid;
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="fir-container">
+    <div class="fir-header">
+        <h2>📜 FIRST INFORMATION REPORT (FIR)</h2>
+        <h3>(Under Section 154 Cr.P.C)</h3>
+    </div>
+
+    <div class="fir-form">
+        <form method="post">
+            {% csrf_token %}
+
+            <!-- FIR Basic Information -->
+            <div class="section">
+                <h4>📋 FIR Information</h4>
+                <div class="form-grid">
+                    <div class="form-field">
+                        <label>Year:</label>
+                        {{ form.year }}
+                        {% if form.year.errors %}<div class="error">{{ form.year.errors }}</div>{% endif %}
+                    </div>
+
+                    <div class="form-field">
+                        <label>FIR No:</label>
+                        {{ form.fir_no }}
+                        {% if form.fir_no.errors %}<div class="error">{{ form.fir_no.errors }}</div>{% endif %}
+                    </div>
+
+                    <div class="form-field">
+                        <label>Act:</label>
+                        {{ form.act }}
+                        {% if form.act.errors %}<div class="error">{{ form.act.errors }}</div>{% endif %}
+                    </div>
+
+                    <div class="form-field">
+                        <label>Sections:</label>
+                        {{ form.sections }}
+                        {% if form.sections.errors %}<div class="error">{{ form.sections.errors }}</div>{% endif %}
+                    </div>
+
+                    <div class="form-field full-width">
+                        <label>Section:</label>
+                        {{ form.section }}
+                        {% if form.section.errors %}<div class="error">{{ form.section.errors }}</div>{% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Occurrence of Offence -->
+            <div class="section">
+                <h4>⏰ Occurrence of Offence</h4>
+                <div class="form-grid">
+                    <div class="form-field">
+                        <label>Day:</label>
+                        {{ form.day }}
+                        {% if form.day.errors %}<div class="error">{{ form.day.errors }}</div>{% endif %}
+                    </div>
+
+                    <div class="form-field">
+                        <label>Date:</label>
+                        {{ form.date }}
+                        {% if form.date.errors %}<div class="error">{{ form.date.errors }}</div>{% endif %}
+                    </div>
+
+                    <div class="form-field">
+                        <label>Time:</label>
+                        {{ form.time }}
+                        {% if form.time.errors %}<div class="error">{{ form.time.errors }}</div>{% endif %}
+                    </div>
+
+                    <div class="form-field">
+                        <label>Information Received at P.S.:</label>
+                        {{ form.info_received }}
+                        {% if form.info_received.errors %}<div class="error">{{ form.info_received.errors }}</div>{% endif %}
+                    </div>
+
+                    <div class="form-field full-width">
+                        <label>General Diary Entry No:</label>
+                        {{ form.gd_entry }}
+                        {% if form.gd_entry.errors %}<div class="error">{{ form.gd_entry.errors }}</div>{% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Type of Information -->
+            <div class="section">
+                <h4>ℹ️ Type of Information</h4>
+                <div class="form-field">
+                    {{ form.info_type }}
+                    {% if form.info_type.errors %}<div class="error">{{ form.info_type.errors }}</div>{% endif %}
+                </div>
+            </div>
+
+            <!-- Place of Occurrence -->
+            <div class="section">
+                <h4>📍 Place of Occurrence</h4>
+                <div class="form-grid">
+                    <div class="form-field">
+                        <label>Direction & Distance from P.S.:</label>
+                        {{ form.distance }}
+                        {% if form.distance.errors %}<div class="error">{{ form.distance.errors }}</div>{% endif %}
+                    </div>
+
+                    <div class="form-field">
+                        <label>Beat No:</label>
+                        {{ form.beat_no }}
+                        {% if form.beat_no.errors %}<div class="error">{{ form.beat_no.errors }}</div>{% endif %}
+                    </div>
+
+                    <div class="form-field full-width">
+                        <label>Address:</label>
+                        {{ form.address }}
+                        {% if form.address.errors %}<div class="error">{{ form.address.errors }}</div>{% endif %}
+                    </div>
+
+                    <div class="form-field">
+                        <label>Police Station Name:</label>
+                        {{ form.ps_name }}
+                        {% if form.ps_name.errors %}<div class="error">{{ form.ps_name.errors }}</div>{% endif %}
+                    </div>
+
+                    <div class="form-field">
+                        <label>District:</label>
+                        {{ form.district }}
+                        {% if form.district.errors %}<div class="error">{{ form.district.errors }}</div>{% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Complainant Details -->
+            <div class="section">
+                <h4>👤 Complainant Details</h4>
+                <div class="form-grid">
+                    <div class="form-field">
+                        <label>Name:</label>
+                        {{ form.complainant_name }}
+                        {% if form.complainant_name.errors %}<div class="error">{{ form.complainant_name.errors }}</div>{% endif %}
+                    </div>
+
+                    <div class="form-field">
+                        <label>Father / Husband Name:</label>
+                        {{ form.guardian_name }}
+                        {% if form.guardian_name.errors %}<div class="error">{{ form.guardian_name.errors }}</div>{% endif %}
+                    </div>
+
+                    <div class="form-field">
+                        <label>Date of Birth:</label>
+                        {{ form.dob }}
+                        {% if form.dob.errors %}<div class="error">{{ form.dob.errors }}</div>{% endif %}
+                    </div>
+
+                    <div class="form-field">
+                        <label>Nationality:</label>
+                        {{ form.nationality }}
+                        {% if form.nationality.errors %}<div class="error">{{ form.nationality.errors }}</div>{% endif %}
+                    </div>
+
+                    <div class="form-field">
+                        <label>Passport No:</label>
+                        {{ form.passport }}
+                        {% if form.passport.errors %}<div class="error">{{ form.passport.errors }}</div>{% endif %}
+                    </div>
+
+                    <div class="form-field">
+                        <label>Passport Issue:</label>
+                        {{ form.passport_issue }}
+                        {% if form.passport_issue.errors %}<div class="error">{{ form.passport_issue.errors }}</div>{% endif %}
+                    </div>
+
+                    <div class="form-field">
+                        <label>Place of Issue:</label>
+                        {{ form.passport_place }}
+                        {% if form.passport_place.errors %}<div class="error">{{ form.passport_place.errors }}</div>{% endif %}
+                    </div>
+
+                    <div class="form-field">
+                        <label>Occupation:</label>
+                        {{ form.occupation }}
+                        {% if form.occupation.errors %}<div class="error">{{ form.occupation.errors }}</div>{% endif %}
+                    </div>
+
+                    <div class="form-field full-width">
+                        <label>Address:</label>
+                        {{ form.complaint_address }}
+                        {% if form.complaint_address.errors %}<div class="error">{{ form.complaint_address.errors }}</div>{% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Accused Details -->
+            <div class="section">
+                <h4>⚠️ Accused Details</h4>
+                <div class="form-field">
+                    <label>Known / Suspected / Unknown Accused Details:</label>
+                    {{ form.accused_details }}
+                    {% if form.accused_details.errors %}<div class="error">{{ form.accused_details.errors }}</div>{% endif %}
+                </div>
+            </div>
+
+            <!-- Reason for Delay -->
+            <div class="section">
+                <h4>⏳ Reason for Delay (if any)</h4>
+                <div class="form-field">
+                    {{ form.delay_reason }}
+                    {% if form.delay_reason.errors %}<div class="error">{{ form.delay_reason.errors }}</div>{% endif %}
+                </div>
+            </div>
+
+            <!-- Properties Stolen -->
+            <div class="section">
+                <h4>💰 Properties Stolen / Involved</h4>
+                <div class="form-field">
+                    {{ form.stolen_property }}
+                    {% if form.stolen_property.errors %}<div class="error">{{ form.stolen_property.errors }}</div>{% endif %}
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn">
+                📝 Submit FIR
+            </button>
+        </form>
+    </div>
+</div>
+
+<script>
+    // Add placeholder text for better user experience
+    document.querySelectorAll('input, textarea, select').forEach(field => {
+        if (!field.placeholder && field.tagName !== 'SELECT') {
+            const label = field.closest('.form-field')?.querySelector('label')?.innerText;
+            if (label && !field.value) {
+                field.placeholder = `Enter ${label.replace(':', '').trim()}`;
+            }
+        }
+    });
+
+    // Auto-capitalize complainant name
+    const complainantName = document.querySelector('[name="complainant_name"]');
+    if (complainantName) {
+        complainantName.addEventListener('blur', function() {
+            if (this.value) {
+                this.value = this.value.split(' ').map(word => 
+                    word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()
+                ).join(' ');
+            }
+        });
+    }
+
+    // Validate date fields
+    const dateFields = document.querySelectorAll('input[type="date"]');
+    dateFields.forEach(field => {
+        field.addEventListener('change', function() {
+            if (this.value && new Date(this.value) > new Date()) {
+                alert('Date cannot be in the future');
+                this.value = '';
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
+{% endblock %}

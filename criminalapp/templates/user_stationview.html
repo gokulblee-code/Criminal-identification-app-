@@ -1,0 +1,501 @@
+{% extends 'userheader.html' %}
+{% block content %}
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        padding: 40px 20px;
+    }
+
+    /* Main Container */
+    .stations-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        overflow: hidden;
+        animation: slideIn 0.5s ease-out;
+    }
+
+    @keyframes slideIn {
+        from {
+            opacity: 0;
+            transform: translateY(-30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Header Section */
+    .stations-header {
+        background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+        color: white;
+        padding: 30px;
+        text-align: center;
+    }
+
+    .stations-header h2 {
+        font-size: 2rem;
+        margin-bottom: 10px;
+        font-weight: 600;
+    }
+
+    .stations-header p {
+        opacity: 0.9;
+        font-size: 1rem;
+    }
+
+    /* Stats Bar */
+    .stats-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 30px;
+        background: #f8f9fa;
+        border-bottom: 1px solid #e0e0e0;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .total-stations {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+    }
+
+    .total-number {
+        font-size: 2rem;
+        font-weight: bold;
+        color: #3498db;
+    }
+
+    .total-label {
+        color: #666;
+        font-size: 0.9rem;
+    }
+
+    /* Search Section */
+    .search-section {
+        padding: 20px 30px;
+        background: white;
+        border-bottom: 1px solid #e0e0e0;
+    }
+
+    .search-form {
+        display: flex;
+        gap: 15px;
+        max-width: 500px;
+        margin: 0 auto;
+    }
+
+    .search-input {
+        flex: 1;
+        padding: 12px 20px;
+        border: 2px solid #e0e0e0;
+        border-radius: 25px;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+    }
+
+    .search-input:focus {
+        outline: none;
+        border-color: #3498db;
+        box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+    }
+
+    .search-btn {
+        padding: 12px 30px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+        border-radius: 25px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .search-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    /* Table Section */
+    .table-section {
+        padding: 30px;
+        overflow-x: auto;
+    }
+
+    .stations-table {
+        width: 100%;
+        border-collapse: collapse;
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    }
+
+    .stations-table thead {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+    }
+
+    .stations-table th {
+        padding: 15px;
+        text-align: left;
+        font-weight: 600;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .stations-table td {
+        padding: 15px;
+        border-bottom: 1px solid #f0f0f0;
+        color: #555;
+        font-size: 0.9rem;
+    }
+
+    .stations-table tbody tr {
+        transition: all 0.3s ease;
+        cursor: pointer;
+    }
+
+    .stations-table tbody tr:hover {
+        background: #f8f9ff;
+        transform: scale(1.01);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Station Badge */
+    .station-badge {
+        display: inline-block;
+        padding: 4px 12px;
+        background: #f0f0f0;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: #555;
+    }
+
+    /* Register Case Button */
+    .register-case-btn {
+        display: inline-block;
+        padding: 8px 20px;
+        background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+        color: white;
+        text-decoration: none;
+        border-radius: 25px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        white-space: nowrap;
+    }
+
+    .register-case-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3);
+        color: white;
+        text-decoration: none;
+    }
+
+    /* Empty State */
+    .empty-state {
+        text-align: center;
+        padding: 60px;
+        color: #999;
+    }
+
+    .empty-state .icon {
+        font-size: 4rem;
+        margin-bottom: 20px;
+        opacity: 0.5;
+    }
+
+    .empty-state p {
+        font-size: 1.2rem;
+        margin-bottom: 10px;
+    }
+
+    .empty-state small {
+        color: #bbb;
+    }
+
+    /* Address Cell Styling */
+    .address-cell {
+        max-width: 200px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    /* Pincode Badge */
+    .pincode-badge {
+        font-family: monospace;
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: #3498db;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 1024px) {
+        .stations-table th,
+        .stations-table td {
+            padding: 10px;
+            font-size: 0.85rem;
+        }
+        
+        .register-case-btn {
+            padding: 6px 15px;
+            font-size: 0.8rem;
+        }
+    }
+
+    @media (max-width: 768px) {
+        body {
+            padding: 20px 15px;
+        }
+
+        .stations-header h2 {
+            font-size: 1.5rem;
+        }
+
+        .table-section {
+            padding: 20px;
+        }
+
+        .stations-table {
+            font-size: 0.8rem;
+        }
+
+        .stations-table th,
+        .stations-table td {
+            padding: 8px;
+        }
+
+        .register-case-btn {
+            padding: 5px 12px;
+            font-size: 0.75rem;
+        }
+        
+        .stats-bar {
+            flex-direction: column;
+            text-align: center;
+        }
+        
+        .search-form {
+            flex-direction: column;
+        }
+    }
+
+    @media (max-width: 680px) {
+        .stations-table th:nth-child(2),
+        .stations-table td:nth-child(2) {
+            display: none;
+        }
+        
+        .stations-table th:nth-child(6),
+        .stations-table td:nth-child(6) {
+            display: none;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .stations-header h2 {
+            font-size: 1.3rem;
+        }
+        
+        .stations-table th:nth-child(3),
+        .stations-table td:nth-child(3) {
+            display: none;
+        }
+        
+        .stations-table th:nth-child(5),
+        .stations-table td:nth-child(5) {
+            display: none;
+        }
+    }
+
+    /* Animation for table rows */
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .stations-table tbody tr {
+        animation: fadeInUp 0.5s ease-out backwards;
+    }
+
+    .stations-table tbody tr:nth-child(1) { animation-delay: 0.05s; }
+    .stations-table tbody tr:nth-child(2) { animation-delay: 0.1s; }
+    .stations-table tbody tr:nth-child(3) { animation-delay: 0.15s; }
+    .stations-table tbody tr:nth-child(4) { animation-delay: 0.2s; }
+    .stations-table tbody tr:nth-child(5) { animation-delay: 0.25s; }
+    .stations-table tbody tr:nth-child(6) { animation-delay: 0.3s; }
+    .stations-table tbody tr:nth-child(7) { animation-delay: 0.35s; }
+    .stations-table tbody tr:nth-child(8) { animation-delay: 0.4s; }
+    .stations-table tbody tr:nth-child(9) { animation-delay: 0.45s; }
+    .stations-table tbody tr:nth-child(10) { animation-delay: 0.5s; }
+</style>
+
+<div class="stations-container">
+    <div class="stations-header">
+        <h2>🏢 Registered Police Stations</h2>
+        <p>Select a station to register your case</p>
+    </div>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar">
+        <div class="total-stations">
+            <span class="total-number">{{ users|length }}</span>
+            <span class="total-label">Police Stations Available</span>
+        </div>
+        <div class="total-stations">
+            <span class="total-label">📍 Serving the community 24/7</span>
+        </div>
+    </div>
+
+    <!-- Search Section -->
+    <div class="search-section">
+        <form method="POST" action="/submit_fir" class="search-form">
+            {% csrf_token %}
+            <input type="text" name="q" class="search-input" placeholder="🔍 Search by station address, district, city, or state...">
+            <button type="submit" class="search-btn">Search Station</button>
+        </form>
+    </div>
+
+    <div class="table-section">
+        {% if users %}
+        <table class="stations-table">
+            <thead>
+                <tr>
+                    <th>Address Line 1</th>
+                    <th>Address Line 2</th>
+                    <th>District</th>
+                    <th>City</th>
+                    <th>State</th>
+                    <th>Pincode</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in users %}
+                <tr onclick="window.location='{% url 'caseregistration' user.id %}'" style="cursor: pointer;">
+                    <td class="address-cell" title="{{ user.addressline1 }}">
+                        📍 {{ user.addressline1|truncatechars:30 }}
+                    </td>
+                    <td class="address-cell" title="{{ user.addressline2 }}">
+                        {{ user.addressline2|truncatechars:30|default:"—" }}
+                    </td>
+                    <td>
+                        <span class="station-badge">{{ user.district }}</span>
+                    </td>
+                    <td>{{ user.city }}</td>
+                    <td>{{ user.state }}</td>
+                    <td>
+                        <span class="pincode-badge">{{ user.pincode }}</span>
+                    </td>
+                    <td>
+                        <a href="{% url 'caseregistration' user.id %}" class="register-case-btn" onclick="event.stopPropagation()">
+                            📝 Register Case →
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <div class="empty-state">
+            <div class="icon">🏢</div>
+            <p>No police stations found</p>
+            <small>Try searching with different keywords</small>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<script>
+    // Client-side search filtering
+    const searchInput = document.querySelector('.search-input');
+    const tableRows = document.querySelectorAll('.stations-table tbody tr');
+    
+    if (searchInput) {
+        searchInput.addEventListener('keyup', function() {
+            const searchTerm = this.value.toLowerCase();
+            let visibleCount = 0;
+            
+            tableRows.forEach(row => {
+                const text = row.textContent.toLowerCase();
+                if (text.includes(searchTerm)) {
+                    row.style.display = '';
+                    visibleCount++;
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+            
+            // Update visible count in stats bar
+            const totalSpan = document.querySelector('.total-number');
+            if (totalSpan) {
+                if (searchTerm === '') {
+                    totalSpan.textContent = '{{ users|length }}';
+                } else {
+                    totalSpan.textContent = visibleCount;
+                }
+            }
+            
+            // Show empty message if no results
+            const emptyState = document.querySelector('.empty-state');
+            if (visibleCount === 0 && tableRows.length > 0) {
+                if (!emptyState) {
+                    const tableSection = document.querySelector('.table-section');
+                    const newEmptyState = document.createElement('div');
+                    newEmptyState.className = 'empty-state';
+                    newEmptyState.innerHTML = `
+                        <div class="icon">🔍</div>
+                        <p>No stations match your search</p>
+                        <small>Try different keywords</small>
+                    `;
+                    if (!tableSection.querySelector('.empty-state')) {
+                        tableSection.appendChild(newEmptyState);
+                    }
+                }
+            } else if (emptyState && visibleCount > 0) {
+                emptyState.remove();
+            }
+        });
+    }
+    
+    // Add tooltips for truncated addresses
+    const addressCells = document.querySelectorAll('.address-cell');
+    addressCells.forEach(cell => {
+        if (cell.getAttribute('title') && cell.getAttribute('title').length > 30) {
+            cell.style.cursor = 'help';
+        }
+    });
+    
+    // Prevent row click when clicking on the register button
+    const registerBtns = document.querySelectorAll('.register-case-btn');
+    registerBtns.forEach(btn => {
+        btn.addEventListener('click', function(e) {
+            e.stopPropagation();
+        });
+    });
+</script>
+{% endblock %}

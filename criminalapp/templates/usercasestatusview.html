@@ -1,0 +1,32 @@
+{% extends 'userheader.html' %}
+{% block content %}
+<html>
+    <head>
+        <title></title>
+    </head>
+    <body>
+        <center>
+        <h2>REGISTERED CASES</h2>
+        <table class="table-bordered">
+              <tr>
+                            <th>case</th>
+                            <th>Description</th>
+                            <th>status</th>
+                          
+                            <th>currentdate</th>
+                        </tr>
+                   {% for std in cases %}
+                        <tr>
+                            <td>{{ std.caseid.case }}</td>
+                            <td>{{ std.caseid.description }}</td>
+                            <td>{{ std.status }}</td>
+                            <td>{{ std.currentdate }}</td>
+                            
+                      
+                        </tr>
+            {% endfor %}
+        </table>
+        </center>
+    </body>
+</html>
+{% endblock %}

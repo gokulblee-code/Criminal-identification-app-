@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Support Inbox | Purple Theme</title>
+    <!-- Font Awesome 6 + Google Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        /* Enhanced Chat Container - matching the purple gradient theme */
+        .chat-container {
+            max-width: 780px;
+            width: 100%;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 28px;
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.3), 0 2px 10px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            height: 80vh;
+            min-height: 560px;
+            overflow: hidden;
+            animation: slideUp 0.5s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Modern Header with Purple Gradient */
+        .chat-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 18px 24px;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(255,255,255,0.12);
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .back-link {
+            color: white;
+            text-decoration: none;
+            width: 38px;
+            height: 38px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .back-link:hover {
+            background: rgba(255,255,255,0.3);
+            transform: scale(1.05);
+        }
+
+        .header-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header-title i {
+            font-size: 1.5rem;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+        }
+
+        .header-title h2 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            letter-spacing: -0.3px;
+            margin: 0;
+        }
+
+        .online-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255,255,255,0.18);
+            padding: 6px 14px;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .online-dot {
+            width: 9px;
+            height: 9px;
+            background: #2effb0;
+            border-radius: 50%;
+            animation: pulseGlow 1.8s infinite;
+        }
+
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 0 0 0 rgba(46, 255, 176, 0.5); opacity: 1; }
+            70% { box-shadow: 0 0 0 6px rgba(46, 255, 176, 0); opacity: 0.8; }
+            100% { box-shadow: 0 0 0 0 rgba(46, 255, 176, 0); opacity: 1; }
+        }
+
+        /* Messages area - elegant scroll */
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 24px 20px;
+            background: #f9fbfe;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .chat-messages::-webkit-scrollbar {
+            width: 5px;
+        }
+        .chat-messages::-webkit-scrollbar-track {
+            background: #eef2f8;
+            border-radius: 10px;
+        }
+        .chat-messages::-webkit-scrollbar-thumb {
+            background: #cbd5e6;
+            border-radius: 10px;
+        }
+
+        /* Message Card - Modern design with purple accents */
+        .message-card {
+            background: white;
+            border-radius: 22px;
+            padding: 16px 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+            transition: all 0.25s ease;
+            border-left: 4px solid #764ba2;
+            animation: fadeSlideUp 0.3s ease-out;
+        }
+
+        .message-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 22px -10px rgba(0, 0, 0, 0.12);
+            border-left-color: #667eea;
+        }
+
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Message content */
+        .message-text {
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: #1e293b;
+            font-weight: 500;
+            word-wrap: break-word;
+            margin-bottom: 14px;
+        }
+
+        /* Meta row (time + optional badge) */
+        .message-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 6px;
+        }
+
+        .timestamp {
+            font-size: 0.7rem;
+            color: #7c8ba0;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .timestamp i {
+            font-size: 0.65rem;
+        }
+
+        /* Reply Button - Purple gradient theme */
+        .reply-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 6px rgba(102, 126, 234, 0.3);
+            letter-spacing: 0.2px;
+        }
+
+        .reply-btn i {
+            font-size: 0.75rem;
+            transition: transform 0.2s;
+        }
+
+        .reply-btn:hover {
+            background: linear-gradient(135deg, #5a67d8 0%, #6b46a0 100%);
+            transform: scale(1.02);
+            box-shadow: 0 6px 14px rgba(102, 126, 234, 0.4);
+            color: white;
+        }
+
+        .reply-btn:hover i {
+            transform: translateX(3px);
+        }
+
+        /* Empty state styling */
+        .empty-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            text-align: center;
+            color: #94a3b8;
+            gap: 16px;
+            padding: 40px;
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            opacity: 0.5;
+            color: #764ba2;
+        }
+
+        .empty-state p {
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        /* Subtle background pattern */
+        .chat-messages::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            background-image: radial-gradient(circle at 10% 20%, rgba(118, 75, 162, 0.03) 2%, transparent 2.5%);
+            background-size: 28px 28px;
+        }
+
+        .chat-messages {
+            position: relative;
+        }
+
+        /* Responsive touches */
+        @media (max-width: 600px) {
+            body {
+                padding: 12px;
+            }
+            .chat-container {
+                height: 90vh;
+                border-radius: 24px;
+            }
+            .chat-header {
+                padding: 14px 18px;
+            }
+            .header-title h2 {
+                font-size: 1.2rem;
+            }
+            .online-badge span:last-child {
+                display: none;
+            }
+            .message-card {
+                padding: 14px 16px;
+            }
+            .reply-btn {
+                padding: 6px 14px;
+                font-size: 0.75rem;
+            }
+        }
+
+        /* Animation for new messages */
+        @keyframes softGlow {
+            0% { background-color: rgba(102, 126, 234, 0.08); border-left-color: #667eea; }
+            100% { background-color: white; border-left-color: #764ba2; }
+        }
+
+        .message-card {
+            transition: all 0.2s;
+        }
+    </style>
+</head>
+<body>
+
+<div class="chat-container">
+    <div class="chat-header">
+        <div class="header-left">
+            <a href="{% url 'stationhome' %}" class="back-link">
+                <i class="fas fa-arrow-left"></i>
+            </a>
+            <div class="header-title">
+                <i class="fas fa-inbox"></i>
+                <h2>Support Inbox</h2>
+            </div>
+        </div>
+        <div class="online-badge">
+            <span class="online-dot"></span>
+            <span>Active Now</span>
+        </div>
+    </div>
+
+    <div class="chat-messages">
+        {% for chat in chats %}
+            <div class="message-card">
+                <div class="message-text">
+                    {{ chat.chat }}
+                </div>
+                <div class="message-meta">
+                    <div class="timestamp">
+                        <i class="far fa-clock"></i>
+                        <span>{{ chat.timestamp|default:"Just now" }}</span>
+                    </div>
+                    <a href="{% url 'chatreply' chat.id %}" class="reply-btn">
+                        <i class="fas fa-reply"></i> Reply
+                    </a>
+                </div>
+            </div>
+        {% empty %}
+            <div class="empty-state">
+                <i class="far fa-comment-dots"></i>
+                <p>✨ No messages yet</p>
+                <span style="font-size: 0.8rem; color: #a0aec0;">Waiting for incoming conversations</span>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- Optional Micro Interactions: timestamp fallback, hover effects, and smooth animations -->
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Add timestamp fallback for empty or missing timestamps
+        const timeElements = document.querySelectorAll('.timestamp span');
+        timeElements.forEach(el => {
+            if (el.innerText.trim() === '' || el.innerText === 'Just now' || el.innerText.includes('None')) {
+                if (!el.innerText || el.innerText.trim() === '') {
+                    el.innerText = 'Recently';
+                }
+            }
+        });
+        
+        // Scroll to bottom to show most recent messages (inbox style)
+        const messagesContainer = document.querySelector('.chat-messages');
+        if (messagesContainer && messagesContainer.children.length > 0) {
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+        
+        // Add entrance animation delay for each message card
+        const cards = document.querySelectorAll('.message-card');
+        cards.forEach((card, idx) => {
+            card.style.animationDelay = `${idx * 0.05}s`;
+        });
+        
+        // Add ripple effect to reply buttons (modern touch)
+        const replyBtns = document.querySelectorAll('.reply-btn');
+        replyBtns.forEach(btn => {
+            btn.addEventListener('mousedown', function(e) {
+                const ripple = document.createElement('span');
+                ripple.style.position = 'absolute';
+                ripple.style.backgroundColor = 'rgba(255,255,255,0.4)';
+                ripple.style.borderRadius = '50%';
+                ripple.style.transform = 'scale(0)';
+                ripple.style.animation = 'rippleEffect 0.4s ease-out';
+                ripple.style.width = ripple.style.height = '40px';
+                const rect = this.getBoundingClientRect();
+                ripple.style.left = `${e.clientX - rect.left - 20}px`;
+                ripple.style.top = `${e.clientY - rect.top - 20}px`;
+                this.style.position = 'relative';
+                this.style.overflow = 'hidden';
+                this.appendChild(ripple);
+                setTimeout(() => ripple.remove(), 400);
+            });
+        });
+        
+        // Add hover shine effect on message cards
+        const messageCards = document.querySelectorAll('.message-card');
+        messageCards.forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-2px)';
+            });
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+    });
+    
+    // Add keyframe for ripple effect
+    const styleSheet = document.createElement("style");
+    styleSheet.textContent = `
+        @keyframes rippleEffect {
+            from { transform: scale(0); opacity: 0.6; }
+            to { transform: scale(4); opacity: 0; }
+        }
+        .reply-btn {
+            position: relative;
+            overflow: hidden;
+        }
+    `;
+    document.head.appendChild(styleSheet);
+</script>
+
+</body>
+</html>

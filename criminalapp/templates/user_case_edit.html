@@ -1,0 +1,519 @@
+{% block content %}
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        padding: 40px 20px;
+    }
+
+    /* Main Container */
+    .edit-container {
+        max-width: 800px;
+        margin: 0 auto;
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        overflow: hidden;
+        animation: slideIn 0.5s ease-out;
+    }
+
+    @keyframes slideIn {
+        from {
+            opacity: 0;
+            transform: translateY(-30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Header Section */
+    .edit-header {
+        background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+        color: white;
+        padding: 30px;
+        text-align: center;
+    }
+
+    .edit-header h2 {
+        font-size: 2rem;
+        margin-bottom: 10px;
+        font-weight: 600;
+    }
+
+    .edit-header p {
+        opacity: 0.9;
+        font-size: 1rem;
+    }
+
+    /* Form Section */
+    .form-section {
+        padding: 40px;
+    }
+
+    /* Form Styling */
+    .edit-form {
+        width: 100%;
+    }
+
+    .edit-form p {
+        margin-bottom: 25px;
+        position: relative;
+    }
+
+    .edit-form label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: #333;
+        font-size: 0.95rem;
+    }
+
+    /* Required field indicator */
+    .edit-form label:after {
+        content: " *";
+        color: #e74c3c;
+        font-weight: bold;
+    }
+
+    .edit-form input,
+    .edit-form select,
+    .edit-form textarea {
+        width: 100%;
+        padding: 12px 15px;
+        border: 2px solid #e0e0e0;
+        border-radius: 10px;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        font-family: inherit;
+    }
+
+    .edit-form input:focus,
+    .edit-form select:focus,
+    .edit-form textarea:focus {
+        outline: none;
+        border-color: #3498db;
+        box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+    }
+
+    .edit-form input:hover,
+    .edit-form select:hover,
+    .edit-form textarea:hover {
+        border-color: #3498db;
+    }
+
+    /* Textarea specific styling */
+    .edit-form textarea {
+        resize: vertical;
+        min-height: 120px;
+    }
+
+    /* Date and Time input styling */
+    input[type="date"],
+    input[type="time"] {
+        cursor: pointer;
+    }
+
+    input[type="date"]::-webkit-calendar-picker-indicator,
+    input[type="time"]::-webkit-calendar-picker-indicator {
+        cursor: pointer;
+        opacity: 0.6;
+    }
+
+    /* Help text styling */
+    .edit-form .helptext {
+        display: block;
+        font-size: 0.8rem;
+        color: #777;
+        margin-top: 5px;
+    }
+
+    /* Error messages */
+    .edit-form .errorlist {
+        list-style: none;
+        color: #e74c3c;
+        font-size: 0.85rem;
+        margin-top: 5px;
+        padding-left: 0;
+    }
+
+    /* Button Styling */
+    .update-btn {
+        width: 100%;
+        padding: 14px;
+        background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin-top: 10px;
+    }
+
+    .update-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 20px rgba(39, 174, 96, 0.4);
+    }
+
+    .update-btn:active {
+        transform: translateY(0);
+    }
+
+    /* Cancel Button */
+    .cancel-btn {
+        width: 100%;
+        padding: 12px;
+        background: #95a5a6;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin-top: 10px;
+        text-decoration: none;
+        display: inline-block;
+        text-align: center;
+    }
+
+    .cancel-btn:hover {
+        background: #7f8c8d;
+        transform: translateY(-2px);
+        color: white;
+        text-decoration: none;
+    }
+
+    /* Divider */
+    .divider {
+        text-align: center;
+        margin: 20px 0 25px;
+        position: relative;
+    }
+
+    .divider::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: linear-gradient(to right, transparent, #e0e0e0, transparent);
+    }
+
+    .divider span {
+        background: white;
+        padding: 0 15px;
+        position: relative;
+        color: #999;
+        font-size: 0.9rem;
+    }
+
+    /* Info Box */
+    .info-box {
+        background: #fff3cd;
+        border-left: 4px solid #ffc107;
+        padding: 15px 20px;
+        border-radius: 10px;
+        margin-bottom: 25px;
+    }
+
+    .info-box p {
+        margin: 0;
+        color: #856404;
+        font-size: 0.85rem;
+    }
+
+    /* Character counter */
+    .char-counter {
+        text-align: right;
+        font-size: 0.75rem;
+        color: #999;
+        margin-top: 5px;
+    }
+
+    .char-counter.warning {
+        color: #f39c12;
+    }
+
+    .char-counter.danger {
+        color: #e74c3c;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        body {
+            padding: 20px 15px;
+        }
+
+        .edit-header h2 {
+            font-size: 1.5rem;
+        }
+
+        .form-section {
+            padding: 25px;
+        }
+
+        .edit-form input,
+        .edit-form select,
+        .edit-form textarea {
+            padding: 10px 12px;
+            font-size: 0.95rem;
+        }
+
+        .update-btn, .cancel-btn {
+            padding: 12px;
+            font-size: 1rem;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .form-section {
+            padding: 20px;
+        }
+
+        .edit-header h2 {
+            font-size: 1.3rem;
+        }
+
+        .edit-header p {
+            font-size: 0.9rem;
+        }
+
+        .info-box {
+            padding: 10px 15px;
+        }
+    }
+
+    /* Animation for form fields */
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .edit-form p {
+        animation: fadeInUp 0.5s ease-out backwards;
+    }
+
+    .edit-form p:nth-child(1) { animation-delay: 0.05s; }
+    .edit-form p:nth-child(2) { animation-delay: 0.1s; }
+    .edit-form p:nth-child(3) { animation-delay: 0.15s; }
+    .edit-form p:nth-child(4) { animation-delay: 0.2s; }
+    .edit-form p:nth-child(5) { animation-delay: 0.25s; }
+
+    /* Button group */
+    .button-group {
+        display: flex;
+        gap: 15px;
+        margin-top: 10px;
+    }
+
+    .button-group .update-btn,
+    .button-group .cancel-btn {
+        margin-top: 0;
+    }
+
+    @media (max-width: 480px) {
+        .button-group {
+            flex-direction: column;
+            gap: 10px;
+        }
+    }
+</style>
+
+<div class="edit-container">
+    <div class="edit-header">
+        <h2>✏️ Edit Case Details</h2>
+        <p>Update your case information</p>
+    </div>
+
+    <div class="form-section">
+        <div class="info-box">
+            <p>⚠️ <strong>Note:</strong> You can only update the case description, occurrence date, and occurrence time. Other details require station approval.</p>
+        </div>
+
+        <form method="POST" enctype="multipart/form-data" class="edit-form" id="editForm">
+            {% csrf_token %}
+            
+            <div class="divider">
+                <span>Case Information</span>
+            </div>
+            
+            {{ form1.as_p }}
+            
+            <div class="button-group">
+                <button type="submit" class="update-btn">💾 Update Case</button>
+                <a href="javascript:history.back()" class="cancel-btn">❌ Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    // Get form fields
+    const descriptionField = document.querySelector('textarea[name="description"], textarea[id*="description"]');
+    const occurrenceDate = document.querySelector('input[name="occurence_date"], input[id*="occurence_date"]');
+    const occurrenceTime = document.querySelector('input[name="occurrence_time"], input[id*="occurrence_time"]');
+    const caseField = document.querySelector('input[name="case"], input[id*="case"]');
+    
+    // Character counter for description field
+    if (descriptionField) {
+        const maxLength = descriptionField.getAttribute('maxlength') || 500;
+        const counter = document.createElement('div');
+        counter.className = 'char-counter';
+        counter.innerHTML = `<span>${descriptionField.value.length}</span>/${maxLength} characters`;
+        descriptionField.parentNode.appendChild(counter);
+        
+        const updateCounter = () => {
+            const length = descriptionField.value.length;
+            const counterSpan = counter.querySelector('span');
+            counterSpan.textContent = length;
+            
+            if (length > maxLength * 0.9) {
+                counter.classList.add('warning');
+                if (length >= maxLength) {
+                    counter.classList.add('danger');
+                }
+            } else {
+                counter.classList.remove('warning', 'danger');
+            }
+        };
+        
+        descriptionField.addEventListener('input', updateCounter);
+        updateCounter();
+        
+        // Add placeholder if not present
+        if (!descriptionField.getAttribute('placeholder')) {
+            descriptionField.setAttribute('placeholder', 'Describe the incident in detail...');
+        }
+    }
+    
+    // Validate occurrence date (cannot be future date)
+    if (occurrenceDate) {
+        occurrenceDate.addEventListener('change', function() {
+            const selectedDate = new Date(this.value);
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            
+            if (selectedDate > today) {
+                alert('Occurrence date cannot be in the future. Please select a valid date.');
+                this.value = '';
+            }
+        });
+        
+        // Set max date to today
+        const today = new Date().toISOString().split('T')[0];
+        occurrenceDate.setAttribute('max', today);
+    }
+    
+    // Add placeholder for case field
+    if (caseField && !caseField.getAttribute('placeholder')) {
+        caseField.setAttribute('placeholder', 'e.g., Theft Report, Assault Case');
+    }
+    
+    // Add placeholder for time field
+    if (occurrenceTime && !occurrenceTime.getAttribute('placeholder')) {
+        occurrenceTime.setAttribute('placeholder', 'HH:MM AM/PM');
+    }
+    
+    // Form validation before submit
+    const form = document.getElementById('editForm');
+    if (form) {
+        form.addEventListener('submit', function(e) {
+            // Validate description
+            if (descriptionField && descriptionField.value.trim() === '') {
+                e.preventDefault();
+                alert('Please enter a case description');
+                descriptionField.focus();
+                return false;
+            }
+            
+            // Validate occurrence date
+            if (occurrenceDate && occurrenceDate.value === '') {
+                e.preventDefault();
+                alert('Please enter the occurrence date');
+                occurrenceDate.focus();
+                return false;
+            }
+            
+            // Validate occurrence time
+            if (occurrenceTime && occurrenceTime.value === '') {
+                e.preventDefault();
+                alert('Please enter the occurrence time');
+                occurrenceTime.focus();
+                return false;
+            }
+            
+            // Confirm update
+            return confirm('Are you sure you want to update this case?');
+        });
+    }
+    
+    // Auto-capitalize case title
+    if (caseField) {
+        caseField.addEventListener('blur', function() {
+            if (this.value) {
+                this.value = this.value.charAt(0).toUpperCase() + this.value.slice(1);
+            }
+        });
+    }
+    
+    // Add helpful hints
+    const addHint = (field, message) => {
+        if (field && !field.parentNode.querySelector('.custom-hint')) {
+            const hint = document.createElement('small');
+            hint.className = 'custom-hint';
+            hint.style.display = 'block';
+            hint.style.fontSize = '0.7rem';
+            hint.style.color = '#bbb';
+            hint.style.marginTop = '4px';
+            hint.innerHTML = message;
+            field.parentNode.appendChild(hint);
+        }
+    };
+    
+    if (descriptionField) addHint(descriptionField, '💡 Provide clear and detailed description of the incident');
+    if (occurrenceDate) addHint(occurrenceDate, '📅 Date when the incident occurred');
+    if (occurrenceTime) addHint(occurrenceTime, '⏰ Time when the incident occurred');
+    
+    // Live character count for case title
+    if (caseField) {
+        const maxCaseLength = caseField.getAttribute('maxlength') || 100;
+        caseField.addEventListener('input', function() {
+            if (this.value.length > maxCaseLength) {
+                this.value = this.value.substring(0, maxCaseLength);
+            }
+        });
+    }
+    
+    // Style date and time inputs on focus
+    const dateTimeInputs = document.querySelectorAll('input[type="date"], input[type="time"]');
+    dateTimeInputs.forEach(input => {
+        input.addEventListener('focus', function() {
+            this.style.borderColor = '#3498db';
+        });
+        
+        input.addEventListener('blur', function() {
+            if (!this.value) {
+                this.style.borderColor = '#e0e0e0';
+            }
+        });
+    });
+</script>
+{% endblock %}

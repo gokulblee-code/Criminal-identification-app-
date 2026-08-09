@@ -1,0 +1,611 @@
+{% extends 'stationheader.html' %}
+{% block content %}
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        padding: 40px 20px;
+    }
+
+    /* Main Container */
+    .staff-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        overflow: hidden;
+        animation: slideIn 0.5s ease-out;
+    }
+
+    @keyframes slideIn {
+        from {
+            opacity: 0;
+            transform: translateY(-30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Header Section */
+    .staff-header {
+        background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+        color: white;
+        padding: 30px;
+        text-align: center;
+    }
+
+    .staff-header h2 {
+        font-size: 2rem;
+        margin-bottom: 10px;
+        font-weight: 600;
+    }
+
+    .staff-header p {
+        opacity: 0.9;
+        font-size: 1rem;
+    }
+
+    /* Stats Bar */
+    .stats-bar {
+        display: flex;
+        justify-content: space-around;
+        padding: 20px 30px;
+        background: #f8f9fa;
+        border-bottom: 1px solid #e0e0e0;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .stat-item {
+        text-align: center;
+    }
+
+    .stat-number {
+        font-size: 1.8rem;
+        font-weight: bold;
+        color: #3498db;
+    }
+
+    .stat-label {
+        font-size: 0.8rem;
+        color: #666;
+        margin-top: 5px;
+    }
+
+    /* Search Section */
+    .search-section {
+        padding: 20px 30px;
+        background: white;
+        border-bottom: 1px solid #e0e0e0;
+    }
+
+    .search-form {
+        display: flex;
+        gap: 15px;
+        max-width: 500px;
+        margin: 0 auto;
+    }
+
+    .search-input {
+        flex: 1;
+        padding: 12px 20px;
+        border: 2px solid #e0e0e0;
+        border-radius: 25px;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+    }
+
+    .search-input:focus {
+        outline: none;
+        border-color: #3498db;
+        box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+    }
+
+    .search-btn {
+        padding: 12px 30px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+        border-radius: 25px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .search-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    /* Table Section */
+    .table-section {
+        padding: 30px;
+        overflow-x: auto;
+    }
+
+    .staff-table {
+        width: 100%;
+        border-collapse: collapse;
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    }
+
+    .staff-table thead {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+    }
+
+    .staff-table th {
+        padding: 15px;
+        text-align: left;
+        font-weight: 600;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .staff-table td {
+        padding: 15px;
+        border-bottom: 1px solid #f0f0f0;
+        color: #555;
+        font-size: 0.9rem;
+    }
+
+    .staff-table tbody tr {
+        transition: all 0.3s ease;
+    }
+
+    .staff-table tbody tr:hover {
+        background: #f8f9ff;
+        transform: scale(1.01);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Staff ID Badge */
+    .staff-id-badge {
+        display: inline-block;
+        padding: 4px 12px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        font-family: monospace;
+    }
+
+    /* Gender Badges */
+    .gender-badge {
+        display: inline-block;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 600;
+    }
+
+    .gender-male {
+        background: #d4edda;
+        color: #155724;
+    }
+
+    .gender-female {
+        background: #fff3cd;
+        color: #856404;
+    }
+
+    .gender-other {
+        background: #d1ecf1;
+        color: #0c5460;
+    }
+
+    /* Phone Badge */
+    .phone-badge {
+        font-family: monospace;
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: #3498db;
+    }
+
+    /* Action Buttons */
+    .action-buttons {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    .btn-absent {
+        display: inline-block;
+        padding: 6px 12px;
+        background: #e74c3c;
+        color: white;
+        text-decoration: none;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+    .btn-present {
+        display: inline-block;
+        padding: 6px 12px;
+        background: #27ae60;
+        color: white;
+        text-decoration: none;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+    .btn-promote {
+        display: inline-block;
+        padding: 6px 12px;
+        background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+        color: white;
+        text-decoration: none;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+    .btn-chat {
+        display: inline-block;
+        padding: 6px 12px;
+        background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+        color: white;
+        text-decoration: none;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+    .btn-absent:hover, .btn-present:hover, .btn-promote:hover, .btn-chat:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        color: white;
+        text-decoration: none;
+    }
+
+    /* Empty State */
+    .empty-state {
+        text-align: center;
+        padding: 60px;
+        color: #999;
+    }
+
+    .empty-state .icon {
+        font-size: 4rem;
+        margin-bottom: 20px;
+        opacity: 0.5;
+    }
+
+    .empty-state p {
+        font-size: 1.2rem;
+        margin-bottom: 10px;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 1024px) {
+        .staff-table th,
+        .staff-table td {
+            padding: 10px;
+            font-size: 0.85rem;
+        }
+        
+        .action-buttons {
+            flex-direction: column;
+            gap: 5px;
+        }
+        
+        .btn-absent, .btn-present, .btn-promote, .btn-chat {
+            padding: 4px 10px;
+            font-size: 0.7rem;
+            text-align: center;
+        }
+    }
+
+    @media (max-width: 768px) {
+        body {
+            padding: 20px 15px;
+        }
+
+        .staff-header h2 {
+            font-size: 1.5rem;
+        }
+
+        .table-section {
+            padding: 20px;
+        }
+
+        .staff-table {
+            font-size: 0.8rem;
+        }
+
+        .staff-table th,
+        .staff-table td {
+            padding: 8px;
+        }
+        
+        .stats-bar {
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .search-form {
+            flex-direction: column;
+        }
+    }
+
+    @media (max-width: 680px) {
+        .staff-table th:nth-child(4),
+        .staff-table td:nth-child(4),
+        .staff-table th:nth-child(5),
+        .staff-table td:nth-child(5),
+        .staff-table th:nth-child(6),
+        .staff-table td:nth-child(6) {
+            display: none;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .staff-header h2 {
+            font-size: 1.3rem;
+        }
+    }
+
+    /* Animation for table rows */
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .staff-table tbody tr {
+        animation: fadeInUp 0.5s ease-out backwards;
+    }
+
+    .staff-table tbody tr:nth-child(1) { animation-delay: 0.05s; }
+    .staff-table tbody tr:nth-child(2) { animation-delay: 0.1s; }
+    .staff-table tbody tr:nth-child(3) { animation-delay: 0.15s; }
+    .staff-table tbody tr:nth-child(4) { animation-delay: 0.2s; }
+    .staff-table tbody tr:nth-child(5) { animation-delay: 0.25s; }
+    .staff-table tbody tr:nth-child(6) { animation-delay: 0.3s; }
+    .staff-table tbody tr:nth-child(7) { animation-delay: 0.35s; }
+    .staff-table tbody tr:nth-child(8) { animation-delay: 0.4s; }
+    .staff-table tbody tr:nth-child(9) { animation-delay: 0.45s; }
+    .staff-table tbody tr:nth-child(10) { animation-delay: 0.5s; }
+</style>
+
+<div class="staff-container">
+    <div class="staff-header">
+        <h2>👮 Police Staff Directory</h2>
+        <p>Manage staff attendance, promotions, and communication</p>
+    </div>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar">
+        <div class="stat-item">
+            <div class="stat-number">{{ cases|length }}</div>
+            <div class="stat-label">Total Staff</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number" style="color: #27ae60;">{{ cases|length }}</div>
+            <div class="stat-label">Active</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number" style="color: #f39c12;">0</div>
+            <div class="stat-label">On Leave</div>
+        </div>
+    </div>
+
+    <!-- Search Section -->
+    <div class="search-section">
+        <form method="GET" class="search-form" onsubmit="return false;">
+            <input type="text" name="search" class="search-input" id="searchInput" placeholder="🔍 Search by Staff ID, Name, Department, or Location...">
+            <button type="button" class="search-btn" onclick="searchStaff()">Search</button>
+        </form>
+    </div>
+
+    <div class="table-section">
+        {% if cases %}
+        <table class="staff-table" id="staffTable">
+            <thead>
+                <tr>
+                    <th>Staff ID</th>
+                    <th>Staff Name</th>
+                    <th>Gender</th>
+                    <th>State</th>
+                    <th>District</th>
+                    <th>City</th>
+                    <th>Phone No</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for std in cases %}
+                <tr>
+                    <td>
+                        <span class="staff-id-badge">{{ std.staffid }}</span>
+                    </td>
+                    <td><strong>{{ std.staffname }}</strong></td>
+                    <td>
+                        {% if std.gender == "Male" %}
+                            <span class="gender-badge gender-male">♂ Male</span>
+                        {% elif std.gender == "Female" %}
+                            <span class="gender-badge gender-female">♀ Female</span>
+                        {% else %}
+                            <span class="gender-badge gender-other">{{ std.gender }}</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ std.state }}</td>
+                    <td>{{ std.district }}</td>
+                    <td>{{ std.city }}</td>
+                    <td>
+                        <span class="phone-badge">📞 {{ std.phoneno }}</span>
+                    </td>
+                    <td>
+                        <div class="action-buttons">
+                            <a href="{% url 'absent_staff' std.id %}" class="btn-absent" onclick="return confirmAbsent()">❌ Absent</a>
+                            <a href="{% url 'present_staff' std.id %}" class="btn-present" onclick="return confirmPresent()">✅ Present</a>
+                            <a href="{% url 'promote_staff' std.id %}" class="btn-promote" onclick="return confirmPromote()">⭐ Promote</a>
+                            <a href="{% url 'chat' std.loginid.id %}" class="btn-chat">💬 Chat</a>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <div class="empty-state">
+            <div class="icon">👮</div>
+            <p>No staff members found</p>
+            <small>Add staff members to see them here</small>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<script>
+    // Search functionality
+    function searchStaff() {
+        const searchInput = document.getElementById('searchInput');
+        const filter = searchInput.value.toLowerCase();
+        const table = document.getElementById('staffTable');
+        const rows = table.getElementsByTagName('tr');
+        let visibleCount = 0;
+        
+        for (let i = 1; i < rows.length; i++) {
+            const row = rows[i];
+            const text = row.textContent.toLowerCase();
+            if (text.includes(filter)) {
+                row.style.display = '';
+                visibleCount++;
+            } else {
+                row.style.display = 'none';
+            }
+        }
+        
+        // Update stats
+        const totalSpan = document.querySelector('.stat-item:first-child .stat-number');
+        if (totalSpan) {
+            if (filter === '') {
+                totalSpan.textContent = '{{ cases|length }}';
+            } else {
+                totalSpan.textContent = visibleCount;
+            }
+        }
+        
+        // Show/hide empty message
+        const tableSection = document.querySelector('.table-section');
+        const existingEmpty = tableSection.querySelector('.search-empty-state');
+        
+        if (visibleCount === 0 && rows.length > 1) {
+            if (!existingEmpty) {
+                const emptyDiv = document.createElement('div');
+                emptyDiv.className = 'empty-state search-empty-state';
+                emptyDiv.innerHTML = `
+                    <div class="icon">🔍</div>
+                    <p>No staff members match your search</p>
+                    <small>Try different keywords</small>
+                `;
+                tableSection.appendChild(emptyDiv);
+            }
+        } else {
+            if (existingEmpty) {
+                existingEmpty.remove();
+            }
+        }
+    }
+    
+    // Real-time search
+    const searchInput = document.getElementById('searchInput');
+    if (searchInput) {
+        searchInput.addEventListener('keyup', function() {
+            searchStaff();
+        });
+    }
+    
+    // Confirmation dialogs
+    function confirmAbsent() {
+        return confirm('⚠️ Mark this staff member as ABSENT? This will affect attendance records.');
+    }
+    
+    function confirmPresent() {
+        return confirm('✅ Mark this staff member as PRESENT? This will update attendance records.');
+    }
+    
+    function confirmPromote() {
+        return confirm('⭐ Promote this staff member? This will update their rank and position.');
+    }
+    
+    // Add tooltips for action buttons
+    const absentBtns = document.querySelectorAll('.btn-absent');
+    const presentBtns = document.querySelectorAll('.btn-present');
+    const promoteBtns = document.querySelectorAll('.btn-promote');
+    const chatBtns = document.querySelectorAll('.btn-chat');
+    
+    absentBtns.forEach(btn => {
+        btn.setAttribute('title', 'Mark as Absent');
+    });
+    
+    presentBtns.forEach(btn => {
+        btn.setAttribute('title', 'Mark as Present');
+    });
+    
+    promoteBtns.forEach(btn => {
+        btn.setAttribute('title', 'Promote Staff');
+    });
+    
+    chatBtns.forEach(btn => {
+        btn.setAttribute('title', 'Send Message');
+    });
+    
+    // Format phone numbers (add space after 5 digits)
+    const phoneElements = document.querySelectorAll('.phone-badge');
+    phoneElements.forEach(elem => {
+        let phone = elem.textContent.replace('📞 ', '');
+        if (phone.length === 10) {
+            elem.textContent = `📞 ${phone.slice(0, 5)} ${phone.slice(5)}`;
+        }
+    });
+    
+    // Add status indicators
+    const rows = document.querySelectorAll('.staff-table tbody tr');
+    rows.forEach(row => {
+        // You can add logic here to show online/offline status
+        const chatBtn = row.querySelector('.btn-chat');
+        if (chatBtn) {
+            // Add online status indicator (optional)
+            const statusIndicator = document.createElement('span');
+            statusIndicator.style.display = 'inline-block';
+            statusIndicator.style.width = '8px';
+            statusIndicator.style.height = '8px';
+            statusIndicator.style.borderRadius = '50%';
+            statusIndicator.style.backgroundColor = '#27ae60';
+            statusIndicator.style.marginLeft = '8px';
+            statusIndicator.setAttribute('title', 'Online');
+            // chatBtn.parentNode.appendChild(statusIndicator);
+        }
+    });
+</script>
+{% endblock %}

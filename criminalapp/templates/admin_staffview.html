@@ -1,0 +1,41 @@
+<html>
+    <head>
+        <title>Registerd Staff</title>
+    </head>
+
+    <body>
+        <center>
+        <h2>REGISTERED staff</h2>
+        <table border="1" class="table-bordered">
+            <tr>
+                <th>name</th>
+                <th>gender</th>
+                <th>state</th>
+                <th>district</th>
+                <th>city</th>
+                <th>Contact</th>
+                <th>Email</th>
+
+            </tr>
+            {% for user in staff_members %}
+            <tr>
+                <td>{{ user.staffname }}</td>
+                <td>{{ user.gender }}</td>
+                <td>{{ user.state }}</td>
+                <td>{{ user.district }}</td>
+                <td>{{ user.city }}</td>
+                <td>{{ user.phoneno }}</td>
+                <td>{{ user.loginid.email }}</td>
+                <td>
+                <a href="{% url 'approve_staff' user.id %}" class="btn btn-success">Approve</a>
+                                                   
+                <a href="{% url 'reject_staff' user.id %}" class="btn btn-danger">Reject</a>
+                 </td 
+       
+            </tr>
+           
+            {% endfor %}
+        </table>
+        </center>
+    </body>
+</html>

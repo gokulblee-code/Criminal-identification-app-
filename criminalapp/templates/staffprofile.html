@@ -1,0 +1,367 @@
+{% block content %}
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        padding: 40px 20px;
+    }
+
+    /* Main Container */
+    .edit-container {
+        max-width: 800px;
+        margin: 0 auto;
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        overflow: hidden;
+        animation: slideIn 0.5s ease-out;
+    }
+
+    @keyframes slideIn {
+        from {
+            opacity: 0;
+            transform: translateY(-30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Header Section */
+    .form-header {
+        background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+        color: white;
+        padding: 30px;
+        text-align: center;
+    }
+
+    .form-header h2 {
+        font-size: 2rem;
+        margin-bottom: 10px;
+        font-weight: 600;
+    }
+
+    .form-header p {
+        opacity: 0.9;
+        font-size: 1rem;
+    }
+
+    /* Form Section */
+    .form-section {
+        padding: 40px;
+    }
+
+    /* Form Styling */
+    .edit-form {
+        width: 100%;
+    }
+
+    /* Style for Django form fields */
+    .edit-form p {
+        margin-bottom: 20px;
+    }
+
+    .edit-form label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: #333;
+        font-size: 0.95rem;
+    }
+
+    .edit-form input,
+    .edit-form select,
+    .edit-form textarea {
+        width: 100%;
+        padding: 12px 15px;
+        border: 2px solid #e0e0e0;
+        border-radius: 10px;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        font-family: inherit;
+    }
+
+    .edit-form input:focus,
+    .edit-form select:focus,
+    .edit-form textarea:focus {
+        outline: none;
+        border-color: #3498db;
+        box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+    }
+
+    .edit-form input:hover,
+    .edit-form select:hover,
+    .edit-form textarea:hover {
+        border-color: #3498db;
+    }
+
+    /* Read-only/disabled fields styling */
+    .edit-form input:disabled,
+    .edit-form select:disabled,
+    .edit-form textarea:disabled {
+        background: #f5f5f5;
+        cursor: not-allowed;
+        border-color: #ddd;
+    }
+
+    /* Help text styling */
+    .edit-form .helptext {
+        display: block;
+        font-size: 0.8rem;
+        color: #777;
+        margin-top: 5px;
+    }
+
+    /* Error messages */
+    .edit-form .errorlist {
+        list-style: none;
+        color: #e74c3c;
+        font-size: 0.85rem;
+        margin-top: 5px;
+        padding-left: 0;
+    }
+
+    .edit-form .errorlist li {
+        margin-bottom: 3px;
+    }
+
+    /* Button Styling */
+    .save-btn {
+        width: 100%;
+        padding: 14px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin-top: 10px;
+    }
+
+    .save-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+    }
+
+    .save-btn:active {
+        transform: translateY(0);
+    }
+
+    /* Divider */
+    .divider {
+        text-align: center;
+        margin: 30px 0 20px;
+        position: relative;
+    }
+
+    .divider::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: linear-gradient(to right, transparent, #e0e0e0, transparent);
+    }
+
+    .divider span {
+        background: white;
+        padding: 0 15px;
+        position: relative;
+        color: #999;
+        font-size: 0.9rem;
+    }
+
+    /* Info section */
+    .info-section {
+        background: #f8f9fa;
+        padding: 20px;
+        border-radius: 12px;
+        margin-bottom: 25px;
+        border-left: 4px solid #3498db;
+    }
+
+    .info-section h3 {
+        color: #2c3e50;
+        margin-bottom: 10px;
+        font-size: 1.1rem;
+    }
+
+    .info-section p {
+        color: #666;
+        font-size: 0.9rem;
+        margin-bottom: 5px;
+    }
+
+    /* Warning message for sensitive fields */
+    .warning-text {
+        color: #e67e22;
+        font-size: 0.8rem;
+        margin-top: 5px;
+        display: block;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        body {
+            padding: 20px 15px;
+        }
+
+        .form-header h2 {
+            font-size: 1.5rem;
+        }
+
+        .form-section {
+            padding: 25px;
+        }
+
+        .edit-form input,
+        .edit-form select,
+        .edit-form textarea {
+            padding: 10px 12px;
+            font-size: 0.95rem;
+        }
+
+        .save-btn {
+            padding: 12px;
+            font-size: 1rem;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .form-section {
+            padding: 20px;
+        }
+
+        .form-header h2 {
+            font-size: 1.3rem;
+        }
+
+        .form-header p {
+            font-size: 0.9rem;
+        }
+
+        .info-section {
+            padding: 15px;
+        }
+
+        .info-section h3 {
+            font-size: 1rem;
+        }
+
+        .edit-form label {
+            font-size: 0.9rem;
+        }
+    }
+
+    /* Animation for form fields */
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .edit-form p {
+        animation: fadeInUp 0.5s ease-out backwards;
+    }
+
+    .edit-form p:nth-child(1) { animation-delay: 0.05s; }
+    .edit-form p:nth-child(2) { animation-delay: 0.1s; }
+    .edit-form p:nth-child(3) { animation-delay: 0.15s; }
+    .edit-form p:nth-child(4) { animation-delay: 0.2s; }
+    .edit-form p:nth-child(5) { animation-delay: 0.25s; }
+    .edit-form p:nth-child(6) { animation-delay: 0.3s; }
+    .edit-form p:nth-child(7) { animation-delay: 0.35s; }
+    .edit-form p:nth-child(8) { animation-delay: 0.4s; }
+
+    /* Custom styling for specific field types */
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="number"],
+    input[type="tel"],
+    select,
+    textarea {
+        background: white;
+    }
+
+    /* Save button focus state */
+    .save-btn:focus {
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.3);
+    }
+
+    /* Success message styling */
+    .success-message {
+        background: #d4edda;
+        color: #155724;
+        padding: 12px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        border-left: 4px solid #28a745;
+        animation: fadeInUp 0.3s ease-out;
+    }
+
+    /* Gender field specific styling */
+    select[name="gender"] {
+        cursor: pointer;
+    }
+
+    /* Phone number field styling */
+    input[type="tel"] {
+        letter-spacing: 0.5px;
+    }
+</style>
+
+<div class="edit-container">
+    <div class="form-header">
+        <h2>👮 Edit Staff Profile</h2>
+        <p>Update staff information and details</p>
+    </div>
+
+    <div class="form-section">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="success-message">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="post" class="edit-form">
+            {% csrf_token %}
+            
+            <div class="info-section">
+                <h3>👤 Staff Information</h3>
+                <p>Update staff personal and professional details</p>
+                <p class="warning-text">⚠️ All fields marked with * are required</p>
+            </div>
+            
+            {{ staff_form.as_p }}
+            
+            <div class="divider">
+                <span>Save Changes</span>
+            </div>
+            
+            <button type="submit" class="save-btn">
+                💾 Save Staff Changes
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}

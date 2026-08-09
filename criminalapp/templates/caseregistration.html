@@ -1,0 +1,444 @@
+{% extends 'userheader.html' %}
+{% block content %}
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        padding: 40px 20px;
+    }
+
+    /* Main Container */
+    .registration-container {
+        max-width: 900px;
+        margin: 0 auto;
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        overflow: hidden;
+        animation: slideIn 0.5s ease-out;
+    }
+
+    @keyframes slideIn {
+        from {
+            opacity: 0;
+            transform: translateY(-30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Header Section */
+    .form-header {
+        background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+        color: white;
+        padding: 30px;
+        text-align: center;
+    }
+
+    .form-header h2 {
+        font-size: 2rem;
+        margin-bottom: 10px;
+        font-weight: 600;
+    }
+
+    .form-header p {
+        opacity: 0.9;
+        font-size: 1rem;
+    }
+
+    /* Form Section */
+    .form-section {
+        padding: 40px;
+    }
+
+    /* Form Styling */
+    .case-form {
+        width: 100%;
+    }
+
+    /* Style for Django form fields */
+    .case-form p {
+        margin-bottom: 25px;
+        position: relative;
+    }
+
+    .case-form label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: #333;
+        font-size: 0.95rem;
+    }
+
+    /* Required field indicator */
+    .case-form label:after {
+        content: " *";
+        color: #e74c3c;
+        font-weight: bold;
+    }
+
+    .case-form input,
+    .case-form select,
+    .case-form textarea {
+        width: 100%;
+        padding: 12px 15px;
+        border: 2px solid #e0e0e0;
+        border-radius: 10px;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        font-family: inherit;
+    }
+
+    .case-form input:focus,
+    .case-form select:focus,
+    .case-form textarea:focus {
+        outline: none;
+        border-color: #3498db;
+        box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+    }
+
+    .case-form input:hover,
+    .case-form select:hover,
+    .case-form textarea:hover {
+        border-color: #3498db;
+    }
+
+    /* Textarea specific styling */
+    .case-form textarea {
+        resize: vertical;
+        min-height: 100px;
+    }
+
+    /* Date and Time input styling */
+    input[type="date"],
+    input[type="time"] {
+        cursor: pointer;
+    }
+
+    /* Help text styling */
+    .case-form .helptext {
+        display: block;
+        font-size: 0.8rem;
+        color: #777;
+        margin-top: 5px;
+    }
+
+    /* Error messages */
+    .case-form .errorlist {
+        list-style: none;
+        color: #e74c3c;
+        font-size: 0.85rem;
+        margin-top: 5px;
+        padding-left: 0;
+    }
+
+    /* Button Styling */
+    .register-btn {
+        width: 100%;
+        padding: 14px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin-top: 10px;
+    }
+
+    .register-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+    }
+
+    /* Divider */
+    .divider {
+        text-align: center;
+        margin: 20px 0 25px;
+        position: relative;
+    }
+
+    .divider::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: linear-gradient(to right, transparent, #e0e0e0, transparent);
+    }
+
+    .divider span {
+        background: white;
+        padding: 0 15px;
+        position: relative;
+        color: #999;
+        font-size: 0.9rem;
+    }
+
+    /* Subtle Info Bar - Less Annoying Version */
+    .info-bar {
+        background: #f8f9fa;
+        padding: 12px 20px;
+        border-radius: 10px;
+        margin-bottom: 25px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        border: 1px solid #e9ecef;
+    }
+
+    .info-icon {
+        font-size: 1.5rem;
+    }
+
+    .info-text {
+        flex: 1;
+    }
+
+    .info-text p {
+        margin: 0;
+        color: #666;
+        font-size: 0.85rem;
+    }
+
+    .info-text strong {
+        color: #3498db;
+    }
+
+    /* Clean Simple Note */
+    .simple-note {
+        background: #fff3cd;
+        border-left: 3px solid #ffc107;
+        padding: 10px 15px;
+        border-radius: 8px;
+        margin-top: 15px;
+        font-size: 0.8rem;
+        color: #856404;
+    }
+
+    /* Character counter */
+    .char-counter {
+        text-align: right;
+        font-size: 0.75rem;
+        color: #999;
+        margin-top: 5px;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        body {
+            padding: 20px 15px;
+        }
+
+        .form-header h2 {
+            font-size: 1.5rem;
+        }
+
+        .form-section {
+            padding: 25px;
+        }
+
+        .case-form input,
+        .case-form select,
+        .case-form textarea {
+            padding: 10px 12px;
+            font-size: 0.95rem;
+        }
+
+        .register-btn {
+            padding: 12px;
+            font-size: 1rem;
+        }
+
+        .info-bar {
+            padding: 10px 15px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .form-section {
+            padding: 20px;
+        }
+
+        .form-header h2 {
+            font-size: 1.3rem;
+        }
+
+        .info-bar {
+            flex-direction: column;
+            text-align: center;
+        }
+    }
+
+    /* Animation for form fields */
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .case-form p {
+        animation: fadeInUp 0.4s ease-out backwards;
+    }
+
+    .case-form p:nth-child(1) { animation-delay: 0.05s; }
+    .case-form p:nth-child(2) { animation-delay: 0.1s; }
+    .case-form p:nth-child(3) { animation-delay: 0.15s; }
+    .case-form p:nth-child(4) { animation-delay: 0.2s; }
+    .case-form p:nth-child(5) { animation-delay: 0.25s; }
+    .case-form p:nth-child(6) { animation-delay: 0.3s; }
+</style>
+
+<div class="registration-container">
+    <div class="form-header">
+        <h2>📋 Case Registration</h2>
+        <p>File a new case with the police department</p>
+    </div>
+
+    <div class="form-section">
+        <!-- Clean, subtle info bar instead of annoying bullet points -->
+        <div class="info-bar">
+            <div class="info-icon">ℹ️</div>
+            <div class="info-text">
+                <p>Please provide accurate incident details. Your case will be reviewed and updated with <strong>Pending</strong> status initially.</p>
+            </div>
+        </div>
+
+        <form method="POST" class="case-form" id="caseRegistrationForm">
+            {% csrf_token %}
+            
+            <div class="divider">
+                <span>Case Details</span>
+            </div>
+            
+            <!-- Case Form Fields -->
+            {{ case_form.as_p }}
+            
+            <!-- Simple, non-annoying note -->
+            <div class="simple-note">
+                ⚡ Your case will be submitted for review. You can track the status later.
+            </div>
+            
+            <button type="submit" class="register-btn">
+                Submit Case →
+            </button>
+        </form>
+    </div>
+</div>
+
+<script>
+    // Character counter for description field
+    const descriptionField = document.querySelector('textarea[name="description"], textarea[id*="description"]');
+    if (descriptionField) {
+        const maxLength = descriptionField.getAttribute('maxlength') || 100;
+        const counter = document.createElement('div');
+        counter.className = 'char-counter';
+        counter.innerHTML = `<span>${descriptionField.value.length}</span>/${maxLength} characters`;
+        descriptionField.parentNode.appendChild(counter);
+        
+        const updateCounter = () => {
+            const length = descriptionField.value.length;
+            const counterSpan = counter.querySelector('span');
+            counterSpan.textContent = length;
+            
+            if (length > maxLength * 0.9) {
+                counter.style.color = '#f39c12';
+                if (length >= maxLength) {
+                    counter.style.color = '#e74c3c';
+                }
+            } else {
+                counter.style.color = '#999';
+            }
+        };
+        
+        descriptionField.addEventListener('input', updateCounter);
+        updateCounter();
+    }
+    
+    // Validate occurrence date (cannot be future date)
+    const occurrenceDate = document.querySelector('input[name="occurence_date"], input[id*="occurence_date"]');
+    if (occurrenceDate) {
+        occurrenceDate.addEventListener('change', function() {
+            const selectedDate = new Date(this.value);
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            
+            if (selectedDate > today) {
+                alert('Occurrence date cannot be in the future.');
+                this.value = '';
+            }
+        });
+        
+        // Set max date to today
+        const today = new Date().toISOString().split('T')[0];
+        occurrenceDate.setAttribute('max', today);
+    }
+    
+    // Auto-capitalize case title
+    const caseTitle = document.querySelector('input[name="case"], input[id*="case"]');
+    if (caseTitle) {
+        caseTitle.addEventListener('blur', function() {
+            if (this.value) {
+                this.value = this.value.charAt(0).toUpperCase() + this.value.slice(1);
+            }
+        });
+        caseTitle.setAttribute('placeholder', 'e.g., Theft Report, Assault Case');
+    }
+    
+    // Add placeholder for description
+    if (descriptionField && !descriptionField.getAttribute('placeholder')) {
+        descriptionField.setAttribute('placeholder', 'Describe what happened in detail...');
+    }
+    
+    // Form validation
+    const form = document.getElementById('caseRegistrationForm');
+    if (form) {
+        form.addEventListener('submit', function(e) {
+            if (caseTitle && caseTitle.value.trim() === '') {
+                e.preventDefault();
+                alert('Please enter the case title');
+                caseTitle.focus();
+                return false;
+            }
+            
+            if (descriptionField && descriptionField.value.trim() === '') {
+                e.preventDefault();
+                alert('Please provide a description');
+                descriptionField.focus();
+                return false;
+            }
+            
+            if (occurrenceDate && occurrenceDate.value === '') {
+                e.preventDefault();
+                alert('Please enter the occurrence date');
+                occurrenceDate.focus();
+                return false;
+            }
+            
+            const occurrenceTime = document.querySelector('input[name="occurrence_time"], input[id*="occurrence_time"]');
+            if (occurrenceTime && occurrenceTime.value === '') {
+                e.preventDefault();
+                alert('Please enter the occurrence time');
+                occurrenceTime.focus();
+                return false;
+            }
+        });
+    }
+</script>
+{% endblock %}

@@ -1,0 +1,543 @@
+{% extends 'stationheader.html' %}
+{% block content %}
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        padding: 40px 20px;
+    }
+
+    /* Main Container */
+    .status-container {
+        max-width: 800px;
+        margin: 0 auto;
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        overflow: hidden;
+        animation: slideIn 0.5s ease-out;
+    }
+
+    @keyframes slideIn {
+        from {
+            opacity: 0;
+            transform: translateY(-30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Header Section */
+    .status-header {
+        background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+        color: white;
+        padding: 30px;
+        text-align: center;
+    }
+
+    .status-header h2 {
+        font-size: 2rem;
+        margin-bottom: 10px;
+        font-weight: 600;
+    }
+
+    .status-header p {
+        opacity: 0.9;
+        font-size: 1rem;
+    }
+
+    /* Form Section */
+    .form-section {
+        padding: 40px;
+    }
+
+    /* Form Styling */
+    .status-form {
+        width: 100%;
+    }
+
+    .status-form p {
+        margin-bottom: 25px;
+        position: relative;
+    }
+
+    .status-form label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: #333;
+        font-size: 0.95rem;
+    }
+
+    /* Required field indicator */
+    .status-form label:after {
+        content: " *";
+        color: #e74c3c;
+        font-weight: bold;
+    }
+
+    /* Remove asterisk for auto fields */
+    .status-form p:has(input[readonly]) label:after {
+        content: "";
+    }
+
+    .status-form input,
+    .status-form select,
+    .status-form textarea {
+        width: 100%;
+        padding: 12px 15px;
+        border: 2px solid #e0e0e0;
+        border-radius: 10px;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        font-family: inherit;
+    }
+
+    .status-form input:focus,
+    .status-form select:focus,
+    .status-form textarea:focus {
+        outline: none;
+        border-color: #3498db;
+        box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+    }
+
+    .status-form input:hover,
+    .status-form select:hover,
+    .status-form textarea:hover {
+        border-color: #3498db;
+    }
+
+    /* Readonly field styling */
+    .status-form input[readonly] {
+        background-color: #f8f9fa;
+        cursor: not-allowed;
+        border-color: #e0e0e0;
+    }
+
+    /* Textarea specific */
+    .status-form textarea {
+        resize: vertical;
+        min-height: 100px;
+    }
+
+    /* Select dropdown styling */
+    .status-form select {
+        cursor: pointer;
+        appearance: none;
+        background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="%23666" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>');
+        background-repeat: no-repeat;
+        background-position: right 15px center;
+    }
+
+    /* Status Badge Preview */
+    .status-badge {
+        display: inline-block;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        margin-top: 5px;
+    }
+
+    .status-pending {
+        background: #fff3cd;
+        color: #856404;
+    }
+
+    .status-approved {
+        background: #d4edda;
+        color: #155724;
+    }
+
+    .status-rejected {
+        background: #f8d7da;
+        color: #721c24;
+    }
+
+    /* Help text */
+    .status-form .helptext {
+        display: block;
+        font-size: 0.8rem;
+        color: #777;
+        margin-top: 5px;
+    }
+
+    /* Error messages */
+    .status-form .errorlist {
+        list-style: none;
+        color: #e74c3c;
+        font-size: 0.85rem;
+        margin-top: 5px;
+        padding-left: 0;
+    }
+
+    /* Button Styling */
+    .update-btn {
+        width: 100%;
+        padding: 14px;
+        background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin-top: 10px;
+    }
+
+    .update-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 20px rgba(39, 174, 96, 0.4);
+    }
+
+    .update-btn:active {
+        transform: translateY(0);
+    }
+
+    /* Divider */
+    .divider {
+        text-align: center;
+        margin: 20px 0 25px;
+        position: relative;
+    }
+
+    .divider::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: linear-gradient(to right, transparent, #e0e0e0, transparent);
+    }
+
+    .divider span {
+        background: white;
+        padding: 0 15px;
+        position: relative;
+        color: #999;
+        font-size: 0.9rem;
+    }
+
+    /* ===== RESTYLED INFO SECTION - CLEAN & MINIMAL ===== */
+    
+    /* Option 1: Minimal Chip Style */
+    .status-hints {
+        display: flex;
+        gap: 12px;
+        justify-content: center;
+        margin-bottom: 25px;
+        flex-wrap: wrap;
+    }
+    
+    .status-chip {
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 500;
+        background: #f5f5f5;
+        color: #666;
+        transition: all 0.2s ease;
+    }
+    
+    .status-chip.pending {
+        background: #fff3cd;
+        color: #856404;
+    }
+    
+    .status-chip.approved {
+        background: #d4edda;
+        color: #155724;
+    }
+    
+    .status-chip.rejected {
+        background: #f8d7da;
+        color: #721c24;
+    }
+    
+    .status-chip:hover {
+        transform: translateY(-2px);
+    }
+    
+    /* Option 2: Clean Status Bar (hidden by default, show on focus) */
+    .status-tip {
+        text-align: center;
+        font-size: 0.7rem;
+        color: #999;
+        margin-top: -15px;
+        margin-bottom: 20px;
+        opacity: 0.6;
+        transition: opacity 0.3s ease;
+    }
+    
+    .status-tip:hover {
+        opacity: 1;
+    }
+    
+    /* Current Status Display */
+    .current-status {
+        background: #f8f9fa;
+        border-radius: 10px;
+        padding: 12px 20px;
+        margin-bottom: 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        border: 1px solid #e9ecef;
+    }
+    
+    .current-status-label {
+        font-size: 0.8rem;
+        color: #666;
+    }
+    
+    .current-status-value {
+        font-size: 1rem;
+        font-weight: bold;
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        body {
+            padding: 20px 15px;
+        }
+
+        .status-header h2 {
+            font-size: 1.5rem;
+        }
+
+        .form-section {
+            padding: 25px;
+        }
+
+        .status-form input,
+        .status-form select,
+        .status-form textarea {
+            padding: 10px 12px;
+            font-size: 0.95rem;
+        }
+
+        .update-btn {
+            padding: 12px;
+            font-size: 1rem;
+        }
+        
+        .current-status {
+            flex-direction: column;
+            text-align: center;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .form-section {
+            padding: 20px;
+        }
+
+        .status-header h2 {
+            font-size: 1.3rem;
+        }
+        
+        .status-hints {
+            gap: 8px;
+        }
+        
+        .status-chip {
+            padding: 4px 10px;
+            font-size: 0.7rem;
+        }
+    }
+
+    /* Animation */
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .status-form p {
+        animation: fadeInUp 0.5s ease-out backwards;
+    }
+
+    .status-form p:nth-child(1) { animation-delay: 0.05s; }
+    .status-form p:nth-child(2) { animation-delay: 0.1s; }
+    .status-form p:nth-child(3) { animation-delay: 0.15s; }
+    .status-form p:nth-child(4) { animation-delay: 0.2s; }
+
+    /* Status color coding for select options */
+    option[value="Pending"] { color: #f39c12; }
+    option[value="Approved"] { color: #27ae60; }
+    option[value="Rejected"] { color: #e74c3c; }
+</style>
+
+<div class="status-container">
+    <div class="status-header">
+        <h2>📊 Case Status Management</h2>
+        <p>Update and track case status information</p>
+    </div>
+
+    <div class="form-section">
+        <!-- RESTYLED INFO SECTION - CLEAN CHIP DESIGN -->
+        <div class="status-hints">
+            <span class="status-chip pending">🟡 Pending</span>
+            <span class="status-chip approved">🟢 Approved</span>
+            <span class="status-chip rejected">🔴 Rejected</span>
+        </div>
+        
+        <div class="status-tip">
+            Select status to update case
+        </div>
+
+        <form method="POST" class="status-form" id="statusForm">
+            {% csrf_token %}
+            
+            <div class="divider">
+                <span>Case Status Details</span>
+            </div>
+            
+            {{ case_status_form.as_p }}
+            
+            <button type="submit" class="update-btn" id="submitBtn">
+                Update Status →
+            </button>
+        </form>
+    </div>
+</div>
+
+<script>
+    // Get form elements
+    const statusField = document.querySelector('select[name="status"], input[name="status"]');
+    const caseIdField = document.querySelector('select[name="caseid"], input[name="caseid"]');
+    const stationField = document.querySelector('select[name="station_id"], input[name="station_id"]');
+    
+    // Add current status display
+    if (statusField) {
+        // Create status preview element
+        const previewDiv = document.createElement('div');
+        previewDiv.className = 'current-status';
+        previewDiv.innerHTML = `
+            <div class="current-status-label">Current Status:</div>
+            <div class="current-status-value">
+                <span class="status-badge" id="statusPreview">${statusField.value || 'Not selected'}</span>
+            </div>
+        `;
+        
+        // Insert preview after status field
+        if (statusField.parentNode) {
+            statusField.parentNode.insertAdjacentElement('afterend', previewDiv);
+        }
+        
+        // Update preview on status change
+        statusField.addEventListener('change', function() {
+            const preview = document.getElementById('statusPreview');
+            const selectedValue = this.value;
+            
+            preview.textContent = selectedValue || 'Not selected';
+            
+            // Update badge class
+            preview.className = 'status-badge';
+            if (selectedValue === 'Pending') {
+                preview.classList.add('status-pending');
+            } else if (selectedValue === 'Approved') {
+                preview.classList.add('status-approved');
+            } else if (selectedValue === 'Rejected') {
+                preview.classList.add('status-rejected');
+            }
+        });
+        
+        // Trigger initial preview update
+        statusField.dispatchEvent(new Event('change'));
+    }
+    
+    // Add placeholder text for status field if it's a text input
+    if (statusField && statusField.tagName === 'INPUT') {
+        statusField.setAttribute('placeholder', 'Pending, Approved, or Rejected');
+        
+        // Auto-capitalize status
+        statusField.addEventListener('blur', function() {
+            if (this.value) {
+                const capitalized = this.value.charAt(0).toUpperCase() + this.value.slice(1).toLowerCase();
+                if (['Pending', 'Approved', 'Rejected'].includes(capitalized)) {
+                    this.value = capitalized;
+                }
+            }
+        });
+    }
+    
+    // Set current date for readonly field if exists
+    const dateField = document.querySelector('input[name="currentdate"]');
+    if (dateField && !dateField.value) {
+        const today = new Date().toISOString().split('T')[0];
+        dateField.value = today;
+        dateField.readOnly = true;
+    }
+    
+    // Form validation
+    const form = document.getElementById('statusForm');
+    if (form) {
+        form.addEventListener('submit', function(e) {
+            // Validate case selection
+            if (caseIdField && (!caseIdField.value || caseIdField.value === '')) {
+                e.preventDefault();
+                alert('Please select a case');
+                caseIdField.focus();
+                return false;
+            }
+            
+            // Validate status
+            if (statusField && (!statusField.value || statusField.value === '')) {
+                e.preventDefault();
+                alert('Please select a status');
+                statusField.focus();
+                return false;
+            }
+        });
+    }
+    
+    // Add subtle tooltips (not annoying)
+    const addSubtleHint = (field, message) => {
+        if (field && !field.parentNode.querySelector('.subtle-hint')) {
+            const hint = document.createElement('small');
+            hint.className = 'subtle-hint';
+            hint.style.display = 'block';
+            hint.style.fontSize = '0.7rem';
+            hint.style.color = '#bbb';
+            hint.style.marginTop = '4px';
+            hint.innerHTML = message;
+            field.parentNode.appendChild(hint);
+        }
+    };
+    
+    if (caseIdField) addSubtleHint(caseIdField, 'Select the case to update');
+    if (stationField) addSubtleHint(stationField, 'Your police station');
+    
+    // Animation for status badge
+    if (statusField) {
+        statusField.addEventListener('change', function() {
+            const preview = document.getElementById('statusPreview');
+            if (preview) {
+                preview.style.transform = 'scale(1.05)';
+                setTimeout(() => {
+                    preview.style.transform = 'scale(1)';
+                }, 200);
+            }
+        });
+    }
+</script>
+{% endblock %}

@@ -1,0 +1,41 @@
+<html>
+    <head>
+        <title>Registerd Users</title>
+    </head>
+
+    <body>
+        <center>
+        <h2>REGISTERED STATIONS</h2>
+        <table border="1" class="table-bordered">
+            <tr>
+                <th>addressline1</th>
+                <th>addressline2</th>
+                <th>district</th>
+                <th>city</th>
+                <th>state</th>
+                <th>pincode</th>
+                <th>loginid</th>
+
+            </tr>
+            {% for user in stations %}
+            <tr>
+                <td>{{ user.addressline1 }}</td>
+                <td>{{ user.addressline2 }}</td>
+                <td>{{ user.district }}</td>
+                <td>{{ user.city }}</td>
+                <td>{{ user.state }}</td>
+                <td>{{ user.pincode }}</td>
+                <td>{{ user.loginid }}</td>
+                <td>
+                <a href="{% url 'approve_station' user.id %}" class="btn btn-success">Approve</a>
+                                                   
+                <a href="{% url 'reject_station' user.id %}" class="btn btn-danger">Reject</a>
+                 </td              
+       
+            </tr>
+           
+            {% endfor %}
+        </table>
+        </center>
+    </body>
+</html>
