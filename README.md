@@ -30,29 +30,42 @@ CCIS is architected on Django's Model-View-Template (MVT) pattern with decoupled
 ```mermaid
 flowchart TD
     subgraph Portal["🏛️ Multi-Tier Access Layer"]
-        A[Headquarters / SuperAdmin]
-        B[Station Administration]
-        C[Investigation Officers / Staff]
-        D[Public Citizen Portal]
+        A["Headquarters / SuperAdmin"]
+        B["Station Administration"]
+        C["Investigation Officers / Staff"]
+        D["Public Citizen Portal"]
     end
 
     subgraph Core["⚙️ Django 5.2 MVT Engine"]
-        E[Role-Based Authentication & Session Router]
-        F[Statutory 28-Field FIR Processor]
-        G[Photographic Criminal Dossier Registry]
-        H[Investigation Lifecycle & Case Tracking]
-        I[Encrypted Citizen-Police Messaging]
-        J[Internal Station Operations: Attendance & Payroll]
+        E["Role-Based Authentication & Session Router"]
+        F["Statutory 28-Field FIR Processor"]
+        G["Photographic Criminal Dossier Registry"]
+        H["Investigation Lifecycle & Case Tracking"]
+        I["Encrypted Citizen-Police Messaging"]
+        J["Internal Station Operations"]
     end
 
     subgraph Storage["💾 Persistence & Media Store"]
-        K[(SQLite3 / PostgreSQL DB)]
-        L[Encrypted Media: /criminal_photos/]
+        K[("SQLite3 / PostgreSQL DB")]
+        L["Media Store: /criminal_photos/"]
     end
 
-    A & B & C & D --> E
-    E --> F & G & H & I & J
-    F & G & H & I & J --> K
+    A --> E
+    B --> E
+    C --> E
+    D --> E
+
+    E --> F
+    E --> G
+    E --> H
+    E --> I
+    E --> J
+
+    F --> K
+    G --> K
+    H --> K
+    I --> K
+    J --> K
     G --> L
 ```
 
